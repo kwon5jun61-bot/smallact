@@ -364,6 +364,26 @@
       line-height: 1.55;
     }
     .ad-slot--placeholder .ad-sub { color: var(--muted); }
+    .ad-link {
+      display: block;
+      margin-top: 6px;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    .ad-link:hover .ad-title { text-decoration: underline; text-underline-offset: 3px; }
+    .ad-link:hover .ad-more { text-decoration: underline; }
+    .ad-link:focus-visible { outline: 2px solid #1F5FBF; outline-offset: 3px; }
+    .ad-slot--ktk .ad-link:focus-visible { outline-color: #1F6B4F; }
+    .ad-more {
+      display: inline-block;
+      margin-top: 5px;
+      color: #1F5FBF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .ad-slot--ktk .ad-more { color: #1F6B4F; }
     .ad-call {
       display: block;
       margin-top: 9px;
@@ -404,6 +424,18 @@
     }
     .ad-bottom .ad-title { margin-top: 0; font-size: 0.95rem; }
     .ad-bottom .ad-sub { margin: 0; }
+    .ad-bottom .ad-link {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      margin-top: 0;
+    }
+    .ad-bottom .ad-link .ad-eyebrow,
+    .ad-bottom .ad-link .ad-title,
+    .ad-bottom .ad-link .ad-sub,
+    .ad-bottom .ad-link .ad-badge,
+    .ad-bottom .ad-link .ad-more { margin: 0; }
     @media (min-width: 1200px) {
       .article-layout {
         max-width: 1290px;

@@ -49,11 +49,17 @@ def render_ad_slot(slot, slot_name: str) -> str:
     if kind == "banner":
         variant = str(slot.get("variant") or "ubi")
         ad_name = str(slot.get("ad") or slot.get("title") or "광고")
+        link_url = str(slot.get("url") or "").strip()
         out = [
             f'<div class="ad-slot ad-slot--{esc(variant, quote=True)}" data-ad-slot="{esc(slot_name, quote=True)}" '
             f'role="complementary" aria-label="{esc(ad_name, quote=True)} 광고">'
         ]
         out.append(f'<span class="ad-chip">{esc(str(slot.get("label") or "광고"))}</span>')
+        if link_url:
+            out.append(
+                f'<a class="ad-link" href="{esc(link_url, quote=True)}" '
+                f'aria-label="{esc(ad_name, quote=True)} 상담 안내 페이지 열기">'
+            )
         if slot.get("eyebrow"):
             out.append(f'<div class="ad-eyebrow">{esc(str(slot["eyebrow"]))}</div>')
         if slot.get("badge"):
@@ -62,6 +68,8 @@ def render_ad_slot(slot, slot_name: str) -> str:
             out.append(f'<div class="ad-title">{esc(str(slot["title"]))}</div>')
         if slot.get("sub"):
             out.append(f'<p class="ad-sub">{esc(str(slot["sub"]))}</p>')
+        if link_url:
+            out.append('<span class="ad-more">상담 안내 보기 →</span></a>')
         if slot.get("phone"):
             cta = str(slot.get("cta") or "상담")
             call_inner = (
