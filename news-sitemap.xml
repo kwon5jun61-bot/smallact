@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://smallact.kr/article/kicn-20261217-010.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17</news:publication_date>
+      <news:title>“집 걱정, 이제 동네에서 상담하세요” … 경기도 31개 시군 전역에 주거복지센터 문 열었다</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://smallact.kr/article/kicn-20261217-001.html</loc>
     <news:news>
       <news:publication>
