@@ -1,0 +1,2 @@
+# smallact
+언론
