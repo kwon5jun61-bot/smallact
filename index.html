@@ -1370,6 +1370,139 @@
       background: #FAF7F0;
       flex-shrink: 0;
     }
+    /* ===== 기사면·홈 양옆 광고 지면 틀 (ad rail) ===== */
+    .ad-rail { display: none; }
+    .ad-slot {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      color: var(--ink);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .ad-slot--ubi {
+      background: #EEF4FC;
+      border-color: #BFD3EC;
+      border-left: 5px solid #1F5FBF;
+    }
+    .ad-slot--ktk {
+      background: #EFF7F2;
+      border-color: #C3DECF;
+      border-left: 5px solid #1F6B4F;
+    }
+    .ad-slot--placeholder {
+      background: #F8FAFC;
+      border-style: dashed;
+    }
+    .ad-chip {
+      display: inline-block;
+      padding: 1px 7px;
+      background: #FFFFFF;
+      border: 1px solid #C9D6E8;
+      border-radius: 4px;
+      color: #4A5568;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+    }
+    .ad-slot--ktk .ad-chip { border-color: #C3DECF; color: #3F5A4E; }
+    .ad-slot--placeholder .ad-chip { border-color: #CBD5E1; }
+    .ad-eyebrow {
+      margin-top: 7px;
+      color: #1F5FBF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .ad-slot--ktk .ad-eyebrow { color: #1F6B4F; }
+    .ad-badge {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: #DCE8F7;
+      color: #17498F;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .ad-slot--ktk .ad-badge { background: #DCEDE3; color: #1F6B4F; }
+    .ad-title {
+      margin-top: 5px;
+      color: #10305E;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.35;
+    }
+    .ad-slot--ktk .ad-title { color: #10402F; }
+    .ad-slot--placeholder .ad-title { color: var(--muted); font-size: 0.95rem; }
+    .ad-sub {
+      margin: 4px 0 0;
+      color: #33415C;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .ad-slot--placeholder .ad-sub { color: var(--muted); }
+    .ad-call {
+      display: block;
+      margin-top: 9px;
+      padding: 8px;
+      border-radius: 8px;
+      background: #1F5FBF;
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.35;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+    }
+    .ad-call:hover { background: #17498F; }
+    .ad-slot--ktk .ad-call { background: #1F6B4F; }
+    .ad-slot--ktk .ad-call:hover { background: #17513C; }
+    .ad-call-label, .ad-call-num { display: block; }
+    .ad-call-num { white-space: nowrap; }
+    .ad-contact {
+      margin-top: 4px;
+      color: #4A5568;
+      font-size: 0.76rem;
+      text-align: center;
+    }
+    .ad-note {
+      margin: 6px 0 0;
+      color: #6B7A90;
+      font-size: 0.68rem;
+      line-height: 1.5;
+    }
+    /* 홈: 아주 넓은 화면(1600px 이상)에서만 양옆 광고 기둥을 보인다 */
+    .page-layout { display: block; }
+    @media (min-width: 1600px) {
+      .page-layout {
+        max-width: 1840px;
+        margin: 0 auto;
+        padding: 0 16px;
+        display: grid;
+        grid-template-columns: minmax(140px, 180px) minmax(0, 1380px) minmax(140px, 180px);
+        gap: 20px;
+        justify-content: center;
+        align-items: stretch;
+      }
+      .page-layout > main.container {
+        align-self: start;
+        max-width: none;
+        width: 100%;
+        min-width: 0;
+        margin: 26px auto 60px;
+        padding: 0 24px;
+      }
+      .page-layout > .ad-rail { display: block; min-width: 0; }
+      .page-layout .ad-rail-inner { position: sticky; top: 70px; }
+    }
   </style>
   <link rel="alternate" type="application/rss+xml" title="경인기독교신문 smallact RSS" href="https://smallact.kr/rss.xml" />
 </head>
@@ -1428,6 +1561,8 @@
     <div class="nav-inner" id="nav-tabs"></div>
   </nav>
 
+  <div class="page-layout">
+    <aside class="ad-rail ad-rail-left" aria-label="광고"><!-- AD_RAIL_LEFT_START --><div class="ad-rail-inner"><div class="ad-slot ad-slot--ubi" data-ad-slot="left" role="complementary" aria-label="유비법률사무소 광고"><span class="ad-chip">광고</span><div class="ad-eyebrow">유비법률사무소 · 대표변호사 구본성</div><div class="ad-badge">경인기독교신문 고문 변호사</div><div class="ad-title">준비된 파산</div><p class="ad-sub">무너진 뒤에는 늦습니다 · 기업 회생·파산·면책, 미리 설계하세요</p><a class="ad-call" href="tel:+821053516664"><span class="ad-call-label">1차 상담</span> <span class="ad-call-num">010-5351-6664</span></a><div class="ad-contact">권오준 실장</div><p class="ad-note">대한법률구조공단 소장 출신 · 유비법률사무소 광고 · 상담이 결과를 보장하지는 않습니다</p></div></div><!-- AD_RAIL_LEFT_END --></aside>
   <main class="container">
     <section class="hero-grid" id="hero-section">
       <article class="cover-card" id="cover-card"></article>
@@ -1512,6 +1647,8 @@
       </aside>
     </div>
   </main>
+    <aside class="ad-rail ad-rail-right" aria-label="광고"><!-- AD_RAIL_RIGHT_START --><div class="ad-rail-inner"><div class="ad-slot ad-slot--ktk" data-ad-slot="right" role="complementary" aria-label="김택근 변호사 사무소 광고"><span class="ad-chip">광고</span><div class="ad-eyebrow">김택근 변호사 사무소 · 서울 서초</div><div class="ad-badge">경인기독교신문 고문 변호사</div><div class="ad-title">가사·형사, 혼자 감당하지 않으셔도 됩니다</div><p class="ad-sub">가사법 중심 · 말하기 어려운 사건일수록 먼저 마음을 듣겠습니다</p><a class="ad-call" href="tel:+821053516664"><span class="ad-call-label">1차 상담</span> <span class="ad-call-num">010-5351-6664</span></a><div class="ad-contact">권오준 실장</div><p class="ad-note">김택근 변호사 사무소 광고 · 상담이 결과를 보장하지는 않습니다</p></div></div><!-- AD_RAIL_RIGHT_END --></aside>
+  </div>
 
   <div class="modal-backdrop" id="reader-modal" onclick="if(event.target===this) closeModal()">
     <article class="reader-sheet">
