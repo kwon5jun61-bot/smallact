@@ -1,0 +1,8 @@
+# 경인기독교신문 smallact.kr — 넷리파이 배포 설정
+# 빌드 도구 없이 정적 파일 그대로 배포합니다.
+[build]
+  publish = "."
+  command = ""
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
