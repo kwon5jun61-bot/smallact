@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://smallact.kr/sitemap.xml
+Sitemap: https://smallact.kr/news-sitemap.xml

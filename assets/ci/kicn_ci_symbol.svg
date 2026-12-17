@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="경인기독교신문 공식 CI">
+  <circle cx="60" cy="60" r="56" fill="#CDDEF5" stroke="#1456B8" stroke-width="3.5"/>
+  <circle cx="60" cy="60" r="52.5" fill="none" stroke="#F2AC00" stroke-width="1.5"/>
+  <path d="M36 46 A24 24 0 0 1 84 46" fill="none" stroke="#F2AC00" stroke-width="5.2" stroke-linecap="round"/>
+  <rect x="57" y="29" width="6" height="23" rx="1.5" fill="#F2AC00"/>
+  <rect x="50" y="36" width="20" height="5.5" rx="1.5" fill="#F2AC00"/>
+  <path d="M28 44 C38 56, 54 55, 62 67 C54 78, 43 79, 34 74 C40 69, 43 65, 38 61 C31 56, 28 50, 28 44 Z" fill="#F2AC00"/>
+  <path d="M92 41 C84 53, 71 54, 64 60 C72 58, 76 62, 74 67 C84 61, 91 52, 92 41 Z" fill="#F2AC00"/>
+  <path d="M22 57 C25 76, 40 88, 56 96 L56 88 C43 81, 31 71, 22 57 Z" fill="#1456B8"/>
+  <path d="M98 57 C95 76, 80 88, 64 96 L64 88 C77 81, 89 71, 98 57 Z" fill="#1456B8"/>
+</svg>

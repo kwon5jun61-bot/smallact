@@ -1,0 +1,219 @@
+# -*- coding: utf-8 -*-
+"""
+경인기독교신문(smallact.kr) 기사별 정적 HTML 페이지 생성기
+- data/articles.json 의 원문을 한 글자도 바꾸지 않고 article/<ID>.html 로 생성
+- 사용법:
+    python build_articles.py            # 전체 기사 생성
+    python build_articles.py --limit 3  # 최근 3건만 선행 생성
+"""
+import argparse
+import html
+import json
+import pathlib
+from PIL import Image
+
+WEB_DIR = pathlib.Path(__file__).resolve().parent
+ARTICLES_FILE = WEB_DIR / "data" / "articles.json"
+TEMPLATE_FILE = WEB_DIR / "templates" / "article.html"
+OUT_DIR = WEB_DIR / "article"
+SITE_URL = "https://smallact.kr"
+DEFAULT_OG_IMAGE = f"{SITE_URL}/assets/ci/og_smallact_cover.jpg"
+
+HERO_COMMENTS = {
+    "kicn-20261216-008": "<!-- 국세청 보도이미지 오면 교체 예정 -->",
+    "kicn-20261215-006": "<!-- 보조 사진: 보건환경연구원 검사실 재촬영 사진 오면 교체 -->",
+    "kicn-20261216-001": "<!-- 2026-12-16: 대사관·Vatican Media에 사진 요청 중. 사진 오면 교체 예정 -->",
+}
+
+
+def get_image_dimensions(rel_path: str):
+    if not rel_path:
+        return None, None
+    img_path = WEB_DIR / rel_path.lstrip("/")
+    if not img_path.exists():
+        return None, None
+    try:
+        with Image.open(img_path) as im:
+            return im.size
+    except Exception:
+        return None, None
+
+
+def render_body_html(body_val) -> tuple[str, int, int]:
+    """body 배열을 원문 한 글자도 바꾸지 않고 <p> / <h2>로 변환하고 (html, p_count, h2_count) 반환."""
+    if isinstance(body_val, str):
+        paras = [p for p in body_val.split("\n\n") if p.strip()]
+    elif isinstance(body_val, list):
+        paras = [p for p in body_val if isinstance(p, str) and p.strip()]
+    else:
+        paras = []
+
+    blocks = []
+    p_count = 0
+    h2_count = 0
+    for para in paras:
+        if "\n" in para:
+            for line in para.split("\n"):
+                if not line.strip():
+                    continue
+                if line.startswith("■"):
+                    blocks.append(f"<h2>{html.escape(line)}</h2>")
+                    h2_count += 1
+                else:
+                    blocks.append(f"<p>{html.escape(line)}</p>")
+                    p_count += 1
+        else:
+            if para.startswith("■"):
+                blocks.append(f"<h2>{html.escape(para)}</h2>")
+                h2_count += 1
+            else:
+                blocks.append(f"<p>{html.escape(para)}</p>")
+                p_count += 1
+    return "\n        ".join(blocks), p_count, h2_count
+
+
+def build_articles(limit: int | None = None) -> list[dict]:
+    articles = json.loads(ARTICLES_FILE.read_text(encoding="utf-8"))
+    template = TEMPLATE_FILE.read_text(encoding="utf-8")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    targets = articles[:limit] if (limit is not None and limit > 0) else articles
+    reports = []
+
+    for a in targets:
+        aid = a["id"]
+        title = a.get("title") or "확인 불가"
+        subtitle = a.get("subtitle") or ""
+        section = a.get("section") or "확인 불가"
+        badge = a.get("badge") or section
+        author = a.get("author") or "확인 불가"
+        date_str = a.get("date") or "확인 불가"
+        read_time = a.get("readTime") or "확인 불가"
+        lead = a.get("lead") or ""
+        desc_raw = lead[:150] if lead else "확인 불가"
+        canonical_url = f"{SITE_URL}/article/{aid}.html"
+
+        img_rel = a.get("image") or ""
+        img_cap = a.get("imageCaption") or a.get("image_caption") or ""
+        if img_rel:
+            og_image = f"{SITE_URL}/{img_rel.lstrip('/')}"
+            w, h = get_image_dimensions(img_rel)
+            dim_attrs = f' width="{w}" height="{h}"' if (w and h) else ""
+            dim_label = f"{w}x{h}" if (w and h) else "확인 불가"
+            cap_html = f"<figcaption>{html.escape(img_cap)}</figcaption>" if img_cap else ""
+            hero_comment = HERO_COMMENTS.get(aid, "")
+            comment_prefix = f"{hero_comment}\n      " if hero_comment else ""
+            image_html = (
+                f'{comment_prefix}<figure class="hero-figure">'
+                f'<img src="../{html.escape(img_rel.lstrip("/"))}" alt="{html.escape(title)}"{dim_attrs} loading="lazy" />'
+                f"{cap_html}</figure>"
+            )
+        else:
+            og_image = DEFAULT_OG_IMAGE
+            dim_label = "확인 불가"
+            image_html = ""
+
+        audio_rel = a.get("audio") or ""
+        if audio_rel and (WEB_DIR / audio_rel.lstrip("/")).exists():
+            audio_html = (
+                f'<div class="audio-box">'
+                f'<div class="audio-label">🔊 AI 아나운서 기사 음성 듣기</div>'
+                f'<audio controls playsinline preload="none" src="../{html.escape(audio_rel.lstrip("/"))}"></audio>'
+                f"</div>"
+            )
+        else:
+            audio_html = ""
+
+        subtitle_html = f'<p class="subtitle">{html.escape(subtitle)}</p>' if subtitle else ""
+        lead_html = f'<div class="lead-box">{html.escape(lead)}</div>' if lead else ""
+
+        summary = a.get("summary") or []
+        if summary:
+            items = "".join(f"<li>{html.escape(str(s))}</li>" for s in summary)
+            summary_html = f'<div class="summary-box"><strong>핵심 요약</strong><ul>{items}</ul></div>'
+        else:
+            summary_html = ""
+
+        body_html, p_count, h2_count = render_body_html(a.get("body"))
+
+        glossary = a.get("glossary") or []
+        if glossary:
+            g_items = "".join(
+                f'<li><strong>{html.escape(str(g.get("term", "")))}</strong>: {html.escape(str(g.get("desc", "")))}</li>'
+                for g in glossary
+            )
+            glossary_html = f'<div class="glossary-box"><h3>📘 쉬운 용어 사전</h3><ul>{g_items}</ul></div>'
+        else:
+            glossary_html = ""
+
+        source_txt = a.get("source") or "확인 불가"
+        ethics_txt = a.get("ethicsNote") or "언론윤리헌장 9대 원칙 및 언론중재법 준수"
+
+        ld_obj = {
+            "@context": "https://schema.org",
+            "@type": "NewsArticle",
+            "headline": title,
+            "description": desc_raw,
+            "datePublished": date_str,
+            "dateModified": date_str,
+            "author": {"@type": "Person", "name": author},
+            "publisher": {
+                "@type": "Organization",
+                "name": "경인기독교신문 smallact",
+                "logo": {"@type": "ImageObject", "url": DEFAULT_OG_IMAGE},
+            },
+            "image": [og_image],
+            "mainEntityOfPage": {"@type": "WebPage", "@id": canonical_url},
+        }
+        ld_json = json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")
+
+        rendered = template
+        replacements = {
+            "{{TITLE}}": html.escape(title),
+            "{{DESCRIPTION}}": html.escape(desc_raw),
+            "{{CANONICAL_URL}}": html.escape(canonical_url),
+            "{{OG_IMAGE}}": html.escape(og_image),
+            "{{JSON_LD}}": ld_json,
+            "{{BADGE}}": html.escape(badge),
+            "{{SUBTITLE_HTML}}": subtitle_html,
+            "{{DATE}}": html.escape(date_str),
+            "{{SECTION}}": html.escape(section),
+            "{{AUTHOR}}": html.escape(author),
+            "{{READ_TIME}}": html.escape(read_time),
+            "{{AUDIO_HTML}}": audio_html,
+            "{{LEAD_HTML}}": lead_html,
+            "{{SUMMARY_HTML}}": summary_html,
+            "{{IMAGE_HTML}}": image_html,
+            "{{BODY_HTML}}": body_html,
+            "{{GLOSSARY_HTML}}": glossary_html,
+            "{{SOURCE}}": html.escape(source_txt),
+            "{{ETHICS_NOTE}}": html.escape(ethics_txt),
+        }
+        for k, v in replacements.items():
+            rendered = rendered.replace(k, v)
+
+        out_path = OUT_DIR / f"{aid}.html"
+        out_path.write_text(rendered, encoding="utf-8")
+
+        reports.append({
+            "id": aid,
+            "title": title,
+            "desc_len": len(desc_raw),
+            "canonical": canonical_url,
+            "p_count": p_count,
+            "h2_count": h2_count,
+            "img_dim": dim_label,
+            "has_jsonld": True,
+        })
+
+    return reports
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=None)
+    args = parser.parse_args()
+    res = build_articles(limit=args.limit)
+    print(f"BUILT_ARTICLES: count={len(res)}")
+    for r in res:
+        print(f"  - {r['id']} | desc={r['desc_len']}ch | p={r['p_count']} h2={r['h2_count']} | img={r['img_dim']} | {r['canonical']}")
