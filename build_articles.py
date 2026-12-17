@@ -5,6 +5,8 @@
 - 사용법:
     python build_articles.py            # 전체 기사 생성
     python build_articles.py --limit 3  # 최근 3건만 선행 생성
+    python build_articles.py --exclude kicn-20261217-009  # 특정 기사 제외
+- 광고 지면 틀(양옆 기둥·하단 슬롯)의 소재는 data/ads.json 한 곳에서 바꾼다.
 """
 import argparse
 import html
@@ -14,7 +16,9 @@ from PIL import Image
 
 WEB_DIR = pathlib.Path(__file__).resolve().parent
 ARTICLES_FILE = WEB_DIR / "data" / "articles.json"
+ADS_FILE = WEB_DIR / "data" / "ads.json"
 TEMPLATE_FILE = WEB_DIR / "templates" / "article.html"
+INDEX_FILE = WEB_DIR / "index.html"
 OUT_DIR = WEB_DIR / "article"
 SITE_URL = "https://smallact.kr"
 DEFAULT_OG_IMAGE = f"{SITE_URL}/assets/ci/og_smallact_cover.jpg"
@@ -22,8 +26,120 @@ DEFAULT_OG_IMAGE = f"{SITE_URL}/assets/ci/og_smallact_cover.jpg"
 HERO_COMMENTS = {
     "kicn-20261216-008": "<!-- 국세청 보도이미지 오면 교체 예정 -->",
     "kicn-20261215-006": "<!-- 보조 사진: 보건환경연구원 검사실 재촬영 사진 오면 교체 -->",
-    "kicn-20261216-001": "<!-- 2026-12-16: 대사관·Vatican Media에 사진 요청 중. 사진 오면 교체 예정 -->",
 }
+
+
+def load_ads_config() -> dict:
+    """data/ads.json 의 광고 지면 슬롯 설정을 읽는다. 파일이 없으면 빈 설정."""
+    if not ADS_FILE.exists():
+        return {}
+    try:
+        return json.loads(ADS_FILE.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"WARN: data/ads.json 을 읽지 못했습니다: {exc}")
+        return {}
+
+
+def render_ad_slot(slot, slot_name: str) -> str:
+    """광고 슬롯 1개를 HTML 로 그린다. 슬롯이 없거나 enabled=false 면 빈 문자열."""
+    if not isinstance(slot, dict) or not slot.get("enabled", True):
+        return ""
+    esc = html.escape
+    kind = slot.get("type") or "placeholder"
+    if kind == "banner":
+        variant = str(slot.get("variant") or "ubi")
+        ad_name = str(slot.get("ad") or slot.get("title") or "광고")
+        out = [
+            f'<div class="ad-slot ad-slot--{esc(variant, quote=True)}" data-ad-slot="{esc(slot_name, quote=True)}" '
+            f'role="complementary" aria-label="{esc(ad_name, quote=True)} 광고">'
+        ]
+        out.append(f'<span class="ad-chip">{esc(str(slot.get("label") or "광고"))}</span>')
+        if slot.get("eyebrow"):
+            out.append(f'<div class="ad-eyebrow">{esc(str(slot["eyebrow"]))}</div>')
+        if slot.get("badge"):
+            out.append(f'<div class="ad-badge">{esc(str(slot["badge"]))}</div>')
+        if slot.get("title"):
+            out.append(f'<div class="ad-title">{esc(str(slot["title"]))}</div>')
+        if slot.get("sub"):
+            out.append(f'<p class="ad-sub">{esc(str(slot["sub"]))}</p>')
+        if slot.get("phone"):
+            cta = str(slot.get("cta") or "상담")
+            call_inner = (
+                f'<span class="ad-call-label">{esc(cta)}</span> '
+                f'<span class="ad-call-num">{esc(str(slot["phone"]))}</span>'
+            )
+            tel = str(slot.get("tel") or "")
+            if tel:
+                out.append(f'<a class="ad-call" href="{esc(tel, quote=True)}">{call_inner}</a>')
+            else:
+                out.append(f'<div class="ad-call">{call_inner}</div>')
+        if slot.get("contact"):
+            out.append(f'<div class="ad-contact">{esc(str(slot["contact"]))}</div>')
+        if slot.get("note"):
+            out.append(f'<p class="ad-note">{esc(str(slot["note"]))}</p>')
+        out.append("</div>")
+        return "".join(out)
+    # placeholder: 소재 확정 전 더미 표시
+    label = str(slot.get("label") or "광고")
+    title = str(slot.get("title") or "광고 지면")
+    sub = str(slot.get("sub") or "이 자리에 광고가 들어갑니다")
+    return (
+        f'<div class="ad-slot ad-slot--placeholder" data-ad-slot="{esc(slot_name, quote=True)}" '
+        f'role="complementary" aria-label="{esc(title, quote=True)}">'
+        f'<span class="ad-chip">{esc(label)}</span>'
+        f'<div class="ad-title">{esc(title)}</div>'
+        f'<p class="ad-sub">{esc(sub)}</p>'
+        f"</div>"
+    )
+
+
+def render_ad_placeholders(ads: dict) -> dict:
+    """기사 템플릿의 {{AD_LEFT_HTML}} / {{AD_RIGHT_HTML}} / {{AD_BOTTOM_HTML}} 에 넣을 문자열."""
+    slots = ads.get("slots") if isinstance(ads, dict) else {}
+    if not isinstance(slots, dict):
+        slots = {}
+    left = render_ad_slot(slots.get("left"), "left")
+    right = render_ad_slot(slots.get("right"), "right")
+    bottom = render_ad_slot(slots.get("bottom"), "bottom")
+    return {
+        "{{AD_LEFT_HTML}}": f'<div class="ad-rail-inner">{left}</div>' if left else "",
+        "{{AD_RIGHT_HTML}}": f'<div class="ad-rail-inner">{right}</div>' if right else "",
+        "{{AD_BOTTOM_HTML}}": f'<div class="ad-bottom" aria-label="광고">{bottom}</div>' if bottom else "",
+    }
+
+
+INDEX_AD_MARKERS = {
+    "left": ("<!-- AD_RAIL_LEFT_START -->", "<!-- AD_RAIL_LEFT_END -->"),
+    "right": ("<!-- AD_RAIL_RIGHT_START -->", "<!-- AD_RAIL_RIGHT_END -->"),
+}
+
+
+def update_index_ads(ads: dict) -> bool:
+    """index.html 의 광고 기둥 마커 사이만 ads.json 내용으로 바꾼다.
+    마커 바깥(기사 데이터 FALLBACK_ARTICLES 포함)은 건드리지 않고, 줄바꿈도 그대로 둔다."""
+    if not INDEX_FILE.exists():
+        return False
+    text = INDEX_FILE.read_bytes().decode("utf-8")
+    slots = ads.get("slots") if isinstance(ads, dict) else {}
+    if not isinstance(slots, dict):
+        slots = {}
+    changed = False
+    for name, (start, end) in INDEX_AD_MARKERS.items():
+        if start not in text or end not in text:
+            continue
+        s = text.index(start) + len(start)
+        e = text.index(end)
+        if e < s:
+            continue
+        slot_html = render_ad_slot(slots.get(name), name)
+        inner = f'<div class="ad-rail-inner">{slot_html}</div>' if slot_html else ""
+        new_text = text[:s] + inner + text[e:]
+        if new_text != text:
+            text = new_text
+            changed = True
+    if changed:
+        INDEX_FILE.write_bytes(text.encode("utf-8"))
+    return changed
 
 
 def get_image_dimensions(rel_path: str):
@@ -72,12 +188,16 @@ def render_body_html(body_val) -> tuple[str, int, int]:
     return "\n        ".join(blocks), p_count, h2_count
 
 
-def build_articles(limit: int | None = None) -> list[dict]:
+def build_articles(limit: int | None = None, exclude: set[str] | None = None) -> list[dict]:
     articles = json.loads(ARTICLES_FILE.read_text(encoding="utf-8"))
     template = TEMPLATE_FILE.read_text(encoding="utf-8")
+    ads = load_ads_config()
+    ad_replacements = render_ad_placeholders(ads)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    targets = articles[:limit] if (limit is not None and limit > 0) else articles
+    exclude = exclude or set()
+    filtered = [a for a in articles if a.get("id") not in exclude]
+    targets = filtered[:limit] if (limit is not None and limit > 0) else filtered
     reports = []
 
     for a in targets:
@@ -189,11 +309,13 @@ def build_articles(limit: int | None = None) -> list[dict]:
             "{{SOURCE}}": html.escape(source_txt),
             "{{ETHICS_NOTE}}": html.escape(ethics_txt),
         }
+        replacements.update(ad_replacements)
         for k, v in replacements.items():
             rendered = rendered.replace(k, v)
 
         out_path = OUT_DIR / f"{aid}.html"
-        out_path.write_text(rendered, encoding="utf-8")
+        # 기존 기사 파일과 같은 CRLF 줄바꿈으로 저장한다.
+        out_path.write_bytes(rendered.replace("\r\n", "\n").replace("\n", "\r\n").encode("utf-8"))
 
         reports.append({
             "id": aid,
@@ -212,8 +334,10 @@ def build_articles(limit: int | None = None) -> list[dict]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--exclude", action="append", default=[], help="생성에서 뺄 기사 ID (여러 번 지정 가능)")
     args = parser.parse_args()
-    res = build_articles(limit=args.limit)
-    print(f"BUILT_ARTICLES: count={len(res)}")
+    res = build_articles(limit=args.limit, exclude=set(args.exclude))
+    index_updated = update_index_ads(load_ads_config())
+    print(f"BUILT_ARTICLES: count={len(res)} | INDEX_ADS_UPDATED: {index_updated}")
     for r in res:
         print(f"  - {r['id']} | desc={r['desc_len']}ch | p={r['p_count']} h2={r['h2_count']} | img={r['img_dim']} | {r['canonical']}")
