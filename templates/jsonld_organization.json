@@ -1,0 +1,24 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://smallact.kr/#organization",
+  "name": "경인기독교신문 smallact",
+  "alternateName": ["경인기독교신문", "smallact"],
+  "url": "https://smallact.kr/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://smallact.kr/assets/ci/publisher_logo_600x60.png",
+    "width": 600,
+    "height": 60
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+82-32-212-2048",
+      "email": "kwon5jun61@gmail.com",
+      "contactType": "고충처리·제보·정정",
+      "areaServed": "KR",
+      "availableLanguage": "ko"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "note": "2026-12-18 라이브 data/articles.json의 실제 section 값 11개. slug는 주소에 쓰는 영문 이름.",
+  "sections": [
+    {"name": "경제·산업", "slug": "economy-industry", "desc": "경제·산업 섹션 기사"},
+    {"name": "사회·민생", "slug": "society-welfare", "desc": "사회·민생 섹션 기사"},
+    {"name": "문화·복지", "slug": "culture-welfare", "desc": "문화·복지 섹션 기사"},
+    {"name": "사설·오피니언", "slug": "opinion", "desc": "사설·오피니언 섹션 기사"},
+    {"name": "국제·교황청", "slug": "world-vatican", "desc": "국제·교황청 섹션 기사"},
+    {"name": "정치·국회", "slug": "politics-assembly", "desc": "정치·국회 섹션 기사"},
+    {"name": "법조·인권", "slug": "law-rights", "desc": "법조·인권 섹션 기사"},
+    {"name": "종교·교계", "slug": "religion-church", "desc": "종교·교계 섹션 기사"},
+    {"name": "탐사·기획", "slug": "investigative", "desc": "탐사·기획 섹션 기사"},
+    {"name": "희망·위로", "slug": "hope-comfort", "desc": "희망·위로 섹션 기사"},
+    {"name": "국제·세계", "slug": "world", "desc": "국제·세계 섹션 기사"}
+  ]
+}

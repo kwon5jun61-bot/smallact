@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "{{기사 제목}}",
+  "description": "{{리드에서 문장 끝에서 자른 설명(130자 이내)}}",
+  "url": "https://smallact.kr/article/{{기사ID}}.html",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://smallact.kr/article/{{기사ID}}.html" },
+  "datePublished": "{{YYYY-MM-DDTHH:MM:00+09:00}}",
+  "dateModified": "{{YYYY-MM-DDTHH:MM:00+09:00}}",
+  "author": {
+    "@type": "Person",
+    "name": "{{기사 데이터의 author 표기 그대로}}",
+    "url": "https://smallact.kr/author/{{기자 slug}}.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://smallact.kr/#organization",
+    "name": "경인기독교신문 smallact",
+    "url": "https://smallact.kr/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smallact.kr/assets/ci/publisher_logo_600x60.png",
+      "width": 600,
+      "height": 60
+    }
+  },
+  "image": [
+    {
+      "@type": "ImageObject",
+      "url": "https://smallact.kr/{{기사 사진 경로}}",
+      "width": 1200,
+      "height": 800
+    }
+  ],
+  "articleSection": "{{섹션명}}",
+  "keywords": "{{배지의 주제 낱말, 섹션명}}",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true
+}

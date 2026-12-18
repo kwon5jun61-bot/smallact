@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /data/pending_articles.json
 Sitemap: https://smallact.kr/sitemap.xml
 Sitemap: https://smallact.kr/news-sitemap.xml

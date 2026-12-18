@@ -14,6 +14,8 @@ import json
 import pathlib
 from PIL import Image
 
+import seo_kit
+
 WEB_DIR = pathlib.Path(__file__).resolve().parent
 ARTICLES_FILE = WEB_DIR / "data" / "articles.json"
 ADS_FILE = WEB_DIR / "data" / "ads.json"
@@ -218,7 +220,7 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
         date_str = a.get("date") or "확인 불가"
         read_time = a.get("readTime") or "확인 불가"
         lead = a.get("lead") or ""
-        desc_raw = lead[:150] if lead else "확인 불가"
+        desc_raw = seo_kit.clean_description(a) if lead else "확인 불가"
         canonical_url = f"{SITE_URL}/article/{aid}.html"
 
         img_rel = a.get("image") or ""
@@ -277,23 +279,15 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
         source_txt = a.get("source") or "확인 불가"
         ethics_txt = a.get("ethicsNote") or "언론윤리헌장 9대 원칙 및 언론중재법 준수"
 
-        ld_obj = {
-            "@context": "https://schema.org",
-            "@type": "NewsArticle",
-            "headline": title,
-            "description": desc_raw,
-            "datePublished": date_str,
-            "dateModified": date_str,
-            "author": {"@type": "Person", "name": author},
-            "publisher": {
-                "@type": "Organization",
-                "name": "경인기독교신문 smallact",
-                "logo": {"@type": "ImageObject", "url": DEFAULT_OG_IMAGE},
-            },
-            "image": [og_image],
-            "mainEntityOfPage": {"@type": "WebPage", "@id": canonical_url},
-        }
+        ld_obj = seo_kit.newsarticle_jsonld(a)
+        bc_obj = seo_kit.breadcrumb_jsonld(a)
         ld_json = json.dumps(ld_obj, ensure_ascii=False).replace("</", "<\\/")
+        bc_json = json.dumps(bc_obj, ensure_ascii=False).replace("</", "<\\/")
+        related_html = seo_kit.render_related_html(
+            a, articles, n=5, base_dir=WEB_DIR,
+            template_text=(WEB_DIR / "templates" / "related_articles.html").read_text(encoding="utf-8")
+            if (WEB_DIR / "templates" / "related_articles.html").exists() else None,
+        )
 
         rendered = template
         replacements = {
@@ -302,6 +296,12 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
             "{{CANONICAL_URL}}": html.escape(canonical_url),
             "{{OG_IMAGE}}": html.escape(og_image),
             "{{JSON_LD}}": ld_json,
+            "{{JSON_LD_BREADCRUMB}}": bc_json,
+            "{{RELATED_HTML}}": related_html,
+            "{{BREADCRUMB_HTML}}": seo_kit.render_crumb_html(a, WEB_DIR),
+            "{{SECTION_URL}}": seo_kit.section_url(a.get("section") or "", WEB_DIR),
+            "{{AUTHOR_URL}}": seo_kit.author_url(author),
+            "{{DATE_ISO}}": seo_kit.iso_datetime(seo_kit.pub_datetime(a)),
             "{{BADGE}}": html.escape(badge),
             "{{SUBTITLE_HTML}}": subtitle_html,
             "{{DATE}}": html.escape(date_str),
