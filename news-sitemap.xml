@@ -2,113 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://smallact.kr/article/kicn-20261217-010.html</loc>
+    <loc>https://smallact.kr/article/kicn-20261219-001.html</loc>
     <news:news>
       <news:publication>
         <news:name>경인기독교신문 smallact</news:name>
         <news:language>ko</news:language>
       </news:publication>
-      <news:publication_date>2026-12-17T06:00:00+09:00</news:publication_date>
-      <news:title>“집 걱정, 이제 동네에서 상담하세요” … 경기도 31개 시군 전역에 주거복지센터 문 열었다</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261217-009.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T10:19:00+09:00</news:publication_date>
-      <news:title>법 집행·인권기관의 역설… 감사원 ‘D등급’·권익위 ‘5등급’ 동반 낙제점</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261217-008.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T07:00:00+09:00</news:publication_date>
-      <news:title>[사설] 기술의 무장해제와 예방의 정치, 성탄의 빛으로 위기를 비추라</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261217-007.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T07:00:00+09:00</news:publication_date>
-      <news:title>AI 시대, 인간다움과 약자 돌봄의 빛… 한국교회 2026 성탄 메시지 한목소리</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261217-006.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T07:00:00+09:00</news:publication_date>
-      <news:title>‘선교·교육·의료의 터전’ 순천 매산등, 국가등록문화유산 됐다</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261217-005.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T07:00:00+09:00</news:publication_date>
-      <news:title>인권위, 서울여대 ‘기독교인 교원 채용 제한’ 시정권고 불수용 공표… “고용 차별” vs “대학 자율성”</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261217-004.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T07:00:00+09:00</news:publication_date>
-      <news:title>부실징후기업 308개사 ‘5년 내 최다’… 부동산업·중기 D등급 급증에 민생 여파 우려</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261217-003.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T07:00:00+09:00</news:publication_date>
-      <news:title>헌재 ‘조희대 탄핵’ 첫 전원평의 돌입… 여야, 헌재 앞·인천·국회서 총력전</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261217-002.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T07:00:00+09:00</news:publication_date>
-      <news:title>강화~고성 잇는 ‘동서평화물류고속도로’ 국가 고속도로 계획 반영… 문산~연천 조건부 신규사업 채택</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261217-001.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T07:00:00+09:00</news:publication_date>
-      <news:title>레오 14세 교황 “AI 군사화 중단·구속력 있는 규범 세워야”… 성지 평화·공동 부활절도 연쇄 호소</news:title>
+      <news:publication_date>2026-12-19T06:00:00+09:00</news:publication_date>
+      <news:title>“한 해 수고한 이에게 그림 한 점”… KMJ아트갤러리, 성탄 선물展으로 문턱 낮췄다</news:title>
     </news:news>
   </url>
 </urlset>

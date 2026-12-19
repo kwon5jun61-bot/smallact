@@ -243,6 +243,28 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
             dim_label = "확인 불가"
             image_html = ""
 
+        # 선택 필드 gallery: [{src, caption}]. 있는 기사에만 대표 사진(hero) 아래로 덧붙인다.
+        gallery = a.get("gallery") or []
+        if isinstance(gallery, list) and gallery:
+            gal_parts = []
+            for g in gallery:
+                if not isinstance(g, dict):
+                    continue
+                gsrc = str(g.get("src") or "").strip().lstrip("/")
+                if not gsrc:
+                    continue
+                gcap = str(g.get("caption") or "")
+                gw, gh = get_image_dimensions(gsrc)
+                gdim_attrs = f' width="{gw}" height="{gh}"' if (gw and gh) else ""
+                gcap_html = f"<figcaption>{html.escape(gcap)}</figcaption>" if gcap else ""
+                gal_parts.append(
+                    '<figure class="hero-figure" style="max-width:640px;margin:0 auto 18px;">'
+                    f'<img src="../{html.escape(gsrc)}" alt="{html.escape(gcap or title)}"{gdim_attrs} loading="lazy" />'
+                    f"{gcap_html}</figure>"
+                )
+            if gal_parts:
+                image_html += "\n      " + "\n      ".join(gal_parts)
+
         audio_rel = a.get("audio") or ""
         if audio_rel and (WEB_DIR / audio_rel.lstrip("/")).exists():
             audio_html = (
