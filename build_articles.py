@@ -1,3 +1,4 @@
+import re
 # -*- coding: utf-8 -*-
 """
 경인기독교신문(smallact.kr) 기사별 정적 HTML 페이지 생성기
@@ -276,6 +277,26 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
         else:
             audio_html = ""
 
+        video_rel = str(a.get("video") or "").strip()
+        video_html = ""
+        if video_rel:
+            m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|shorts/|embed/))([A-Za-z0-9_-]{11})", video_rel)
+            if m:
+                vid = m.group(1)
+                video_html = (
+                    '<div class="video-box">'
+                    '<div class="video-label">🎬 영상으로 보기 — 쇼츠 1분 34초</div>'
+                    '<div class="video-frame">'
+                    f'<iframe src="https://www.youtube-nocookie.com/embed/{vid}" '
+                    'title="영상으로 보기" loading="lazy" frameborder="0" '
+                    'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
+                    'allowfullscreen></iframe>'
+                    '</div>'
+                    f'<div class="video-link"><a href="{html.escape(video_rel)}" target="_blank" rel="noopener">'
+                    '유튜밌에서 보기 →</a></div>'
+                    '</div>'
+                )
+
         subtitle_html = f'<p class="subtitle">{html.escape(subtitle)}</p>' if subtitle else ""
         lead_html = f'<div class="lead-box">{html.escape(lead)}</div>' if lead else ""
 
@@ -334,6 +355,7 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
             "{{LEAD_HTML}}": lead_html,
             "{{SUMMARY_HTML}}": summary_html,
             "{{IMAGE_HTML}}": image_html,
+            "{{VIDEO_HTML}}": video_html,
             "{{BODY_HTML}}": body_html,
             "{{GLOSSARY_HTML}}": glossary_html,
             "{{SOURCE}}": html.escape(source_txt),
