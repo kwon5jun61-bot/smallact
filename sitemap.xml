@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://smallact.kr/</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://smallact.kr/section/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://smallact.kr/region/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://smallact.kr/topic/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://smallact.kr/author/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://smallact.kr/archive.html</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://smallact.kr/about.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://smallact.kr/contact.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://smallact.kr/</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://smallact.kr/section/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://smallact.kr/region/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://smallact.kr/topic/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://smallact.kr/author/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://smallact.kr/archive.html</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://smallact.kr/about.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://smallact.kr/contact.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://smallact.kr/section/economy-industry.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://smallact.kr/section/society-welfare.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://smallact.kr/section/culture-welfare.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -15,15 +15,15 @@
   <url><loc>https://smallact.kr/section/world-vatican.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://smallact.kr/section/politics-assembly.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://smallact.kr/section/law-rights.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://smallact.kr/section/religion-church.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://smallact.kr/section/religion-church.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://smallact.kr/section/investigative.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://smallact.kr/section/hope-comfort.html</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://smallact.kr/section/world.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://smallact.kr/region/incheon.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://smallact.kr/region/gyeonggi.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://smallact.kr/region/seoul.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://smallact.kr/region/seoul.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://smallact.kr/topic/catholic.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://smallact.kr/topic/church.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://smallact.kr/topic/church.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://smallact.kr/topic/economy.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://smallact.kr/topic/housing.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://smallact.kr/topic/politics.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -31,7 +31,7 @@
   <url><loc>https://smallact.kr/topic/welfare.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://smallact.kr/topic/ai.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://smallact.kr/topic/peace.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://smallact.kr/topic/culture.html</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://smallact.kr/topic/culture.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://smallact.kr/topic/education.html</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://smallact.kr/author/author-beae2a9d.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://smallact.kr/author/author-f85be9c2.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
@@ -50,6 +50,7 @@
   <url><loc>https://smallact.kr/author/author-0badaf86.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://smallact.kr/author/author-9e3b907f.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://smallact.kr/author/author-4449443c.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://smallact.kr/author/author-30c9fd4a.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://smallact.kr/author/author-faac31ed.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://smallact.kr/author/author-31dc9f10.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://smallact.kr/author/author-860bf1c1.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
@@ -65,6 +66,7 @@
   <url><loc>https://smallact.kr/author/author-db9b2cb8.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://smallact.kr/author/author-2a360729.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://smallact.kr/author/author-e619b1d9.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://smallact.kr/article/kicn-20261220-001.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://smallact.kr/article/kicn-20261219-001.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://smallact.kr/article/kicn-20261217-010.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://smallact.kr/article/kicn-20261217-009.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
