@@ -2391,6 +2391,12 @@
       renderFeed();
     }
 
+    function escapeCardAttr(s) {
+      return String(s || "").replace(/[&<>"']/g, function(c) {
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+      });
+    }
+
     function renderCover() {
       const briefingEl = document.getElementById("briefing-items");
       if (briefingEl) {
@@ -2405,11 +2411,15 @@
       if (!cover) return;
       document.getElementById("cover-card").onclick = () => { location.href = 'article/' + cover.id + '.html'; };
       const approveTag = cover.approved_by ? `<span class="approval-pill">✓ ${cover.approved_by}</span>` : "";
+      const coverThumb = cover.image
+        ? `<div class="cover-visual-wrap"><img src="${escapeCardAttr(cover.image)}" alt="${escapeCardAttr(cover.title)}" onerror="this.parentNode.style.display='none'" /></div>`
+        : "";
       document.getElementById("cover-card").innerHTML = `
         <div>
           <span class="tag-pill">${cover.badge || cover.section}</span>${approveTag}
           <h2 class="cover-title"><a href="article/${cover.id}.html" style="color:inherit;text-decoration:none;">${cover.title}</a></h2>
           <p class="cover-sub">${cover.subtitle || ''}</p>
+          ${coverThumb}
         </div>
         <div class="article-meta">
           <span>${cover.author} · ${cover.date} · 읽기 ${cover.readTime || '4분'}</span>
@@ -2471,6 +2481,7 @@
             ${a.approved_by ? `<span class="approval-pill">✓ 전결 승인</span>` : ""}
             <h4><a href="article/${a.id}.html" style="color:inherit;text-decoration:none;">${a.title}</a></h4>
             <p class="feed-sub">${a.subtitle || ''}</p>
+            ${a.image ? `<div class="feed-visual-wrap"><img src="${escapeCardAttr(a.image)}" alt="${escapeCardAttr(a.title)}" loading="lazy" onerror="this.parentNode.style.display='none'" /></div>` : ""}
           </div>
           <div class="article-meta">
             <span>${a.author} · ${a.date}</span>
