@@ -1,5 +1,5 @@
-import re
 # -*- coding: utf-8 -*-
+import re
 """
 경인기독교신문(smallact.kr) 기사별 정적 HTML 페이지 생성기
 - data/articles.json 의 원문을 한 글자도 바꾸지 않고 article/<ID>.html 로 생성
@@ -166,8 +166,8 @@ def get_image_dimensions(rel_path: str):
         return None, None
 
 
-def render_body_html(body_val) -> tuple[str, int, int]:
-    """body 배열을 원문 한 글자도 바꾸지 않고 <p> / <h2>로 변환하고 (html, p_count, h2_count) 반환."""
+def render_body_html(body_val) -> tuple[str, int, int, list[tuple[str, str]]]:
+    """body 배열을 원문 한 글자도 바꾸지 않고 <p> / <h2>(앵커 포함)로 변환하고 (html, p_count, h2_count, section_headings) 반환."""
     if isinstance(body_val, str):
         paras = [p for p in body_val.split("\n\n") if p.strip()]
     elif isinstance(body_val, list):
@@ -178,25 +178,67 @@ def render_body_html(body_val) -> tuple[str, int, int]:
     blocks = []
     p_count = 0
     h2_count = 0
+    section_headings: list[tuple[str, str]] = []
+
+    def add_heading(raw_h: str):
+        nonlocal h2_count
+        h2_count += 1
+        anchor_id = f"sec-{h2_count}"
+        clean_title = raw_h.lstrip("■").strip()
+        section_headings.append((anchor_id, clean_title or raw_h.strip()))
+        blocks.append(
+            f'<h2 id="{anchor_id}" class="sec-heading">'
+            f'<span class="sec-num">{h2_count:02d}</span> {html.escape(clean_title or raw_h)}'
+            f"</h2>"
+        )
+
     for para in paras:
         if "\n" in para:
             for line in para.split("\n"):
                 if not line.strip():
                     continue
                 if line.startswith("■"):
-                    blocks.append(f"<h2>{html.escape(line)}</h2>")
-                    h2_count += 1
+                    add_heading(line)
                 else:
                     blocks.append(f"<p>{html.escape(line)}</p>")
                     p_count += 1
         else:
             if para.startswith("■"):
-                blocks.append(f"<h2>{html.escape(para)}</h2>")
-                h2_count += 1
+                add_heading(para)
             else:
                 blocks.append(f"<p>{html.escape(para)}</p>")
                 p_count += 1
-    return "\n        ".join(blocks), p_count, h2_count
+    return "\n        ".join(blocks), p_count, h2_count, section_headings
+
+
+def build_bottom_toc_html(articles: list[dict], current_id: str) -> str:
+    """전체 기사 목록(1..N)을 하단 번호별 클릭 목차로 생성한다."""
+    items = []
+    for idx, item in enumerate(articles, 1):
+        oid = item.get("id") or ""
+        if not oid:
+            continue
+        otitle = item.get("title") or oid
+        osec = item.get("section") or "뉴스"
+        odate = item.get("date") or ""
+        cur_cls = " toc-current" if oid == current_id else ""
+        items.append(
+            f'<li class="toc-item{cur_cls}">'
+            f'<span class="toc-num">{idx}</span>'
+            f'<div class="toc-body">'
+            f'<span class="toc-meta">{html.escape(osec)} · {html.escape(odate)}</span>'
+            f'<a href="{html.escape(oid)}.html">{html.escape(otitle)}</a>'
+            f"</div></li>"
+        )
+    return (
+        f'<section class="bottom-toc-box" id="bottom-toc" aria-label="전체 기사 번호별 목차">\n'
+        f'  <div class="bottom-toc-head">'
+        f'<h2>📑 경인기독교신문 번호별 전체 목차 (1 ~ {len(items)}번 · 클릭하면 바로 이동)</h2>'
+        f'<a href="/" style="font-size:0.84rem;font-weight:700;text-decoration:none;">전체 지면 홈 →</a>'
+        f"</div>\n"
+        f'  <ol class="toc-grid">\n    ' + "\n    ".join(items) + "\n  </ol>\n"
+        f"</section>"
+    )
 
 
 def build_articles(limit: int | None = None, exclude: set[str] | None = None) -> list[dict]:
@@ -285,7 +327,7 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
                 vid = m.group(1)
                 video_html = (
                     '<div class="video-box">'
-                    '<div class="video-label">🎬 영상으로 보기 — 쇼츠 1분 34초</div>'
+                    '<div class="video-label">🎬 영상으로 보기</div>'
                     '<div class="video-frame">'
                     f'<iframe src="https://www.youtube-nocookie.com/embed/{vid}" '
                     'title="영상으로 보기" loading="lazy" frameborder="0" '
@@ -293,12 +335,32 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
                     'allowfullscreen></iframe>'
                     '</div>'
                     f'<div class="video-link"><a href="{html.escape(video_rel)}" target="_blank" rel="noopener">'
-                    '유튜밌에서 보기 →</a></div>'
+                    '유튜브에서 보기 →</a></div>'
                     '</div>'
                 )
 
         subtitle_html = f'<p class="subtitle">{html.escape(subtitle)}</p>' if subtitle else ""
-        lead_html = f'<div class="lead-box">{html.escape(lead)}</div>' if lead else ""
+        lead_html = (
+            f'<section class="lead-box" aria-label="리드">'
+            f'<div class="struct-label">① 리드 · 핵심 도입</div>'
+            f'<div>{html.escape(lead)}</div></section>'
+        ) if lead else ""
+
+        yama_txt = (a.get("yama") or "").strip()
+        slow_hook = (a.get("slowHook") or "").strip()
+        hook_part = (
+            f'<div class="yama-hook"><strong>한 줄 시선:</strong> {html.escape(slow_hook)}</div>'
+            if slow_hook and slow_hook != yama_txt else ""
+        )
+        if yama_txt or hook_part:
+            yama_body = f'<div>{html.escape(yama_txt)}</div>' if yama_txt else ""
+            yama_html = (
+                f'<section class="yama-box" aria-label="야마">'
+                f'<div class="struct-label yama-lbl">② 야마 · 핵심 주제</div>'
+                f'{yama_body}{hook_part}</section>'
+            )
+        else:
+            yama_html = ""
 
         summary = a.get("summary") or []
         if summary:
@@ -307,7 +369,40 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
         else:
             summary_html = ""
 
-        body_html, p_count, h2_count = render_body_html(a.get("body"))
+        body_html, p_count, h2_count, section_headings = render_body_html(a.get("body"))
+
+        if len(section_headings) >= 2:
+            sec_links = "".join(
+                f'<li><a href="#{html.escape(sid)}">{idx}. {html.escape(stitle)}</a></li>'
+                for idx, (sid, stitle) in enumerate(section_headings, 1)
+            )
+            section_toc_html = (
+                f'<nav class="section-toc-box" aria-label="이 기사의 절별 목차">'
+                f'<div class="section-toc-title">📑 이 기사의 절별 목차 (클릭하여 바로 이동)</div>'
+                f'<ul class="section-toc-list">{sec_links}</ul></nav>'
+            )
+        else:
+            section_toc_html = ""
+
+        extra_visuals = a.get("extraVisuals") or []
+        if isinstance(extra_visuals, list) and extra_visuals:
+            ev_blocks = []
+            for v in extra_visuals:
+                if not isinstance(v, dict) or not v.get("src"):
+                    continue
+                v_src = str(v["src"]).lstrip("/")
+                v_cap = str(v.get("caption") or "")
+                vw, vh = get_image_dimensions(v_src)
+                v_dim = f' width="{vw}" height="{vh}"' if (vw and vh) else ""
+                ev_cap_html = f"<figcaption>{html.escape(v_cap)}</figcaption>" if v_cap else ""
+                ev_blocks.append(
+                    f'<figure class="hero-figure"><img src="../{html.escape(v_src)}" alt="{html.escape(v_cap or title)}"{v_dim} loading="lazy" />{ev_cap_html}</figure>'
+                )
+            extra_visuals_html = f'<div class="extra-visuals">{"".join(ev_blocks)}</div>' if ev_blocks else ""
+        else:
+            extra_visuals_html = ""
+
+        bottom_toc_html = build_bottom_toc_html(articles, aid)
 
         glossary = a.get("glossary") or []
         if glossary:
@@ -353,11 +448,15 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
             "{{READ_TIME}}": html.escape(read_time),
             "{{AUDIO_HTML}}": audio_html,
             "{{LEAD_HTML}}": lead_html,
+            "{{YAMA_HTML}}": yama_html,
             "{{SUMMARY_HTML}}": summary_html,
             "{{IMAGE_HTML}}": image_html,
             "{{VIDEO_HTML}}": video_html,
+            "{{SECTION_TOC_HTML}}": section_toc_html,
             "{{BODY_HTML}}": body_html,
+            "{{EXTRA_VISUALS_HTML}}": extra_visuals_html,
             "{{GLOSSARY_HTML}}": glossary_html,
+            "{{BOTTOM_TOC_HTML}}": bottom_toc_html,
             "{{SOURCE}}": html.escape(source_txt),
             "{{ETHICS_NOTE}}": html.escape(ethics_txt),
         }

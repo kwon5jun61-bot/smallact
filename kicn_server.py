@@ -98,6 +98,20 @@ def is_token_valid(token: str) -> bool:
     return True
 
 
+def _update_masthead_date(html: str) -> str:
+    kst = datetime.timezone(datetime.timedelta(hours=9))
+    now = datetime.datetime.now(kst)
+    weekdays = ["월", "화", "수", "목", "금", "토", "일"]
+    today_label = f"{now.year}년 {now.month}월 {now.day}일 ({weekdays[now.weekday()]})"
+    return re.sub(
+        r'(<div id="today-date"[^>]*>).*?(</div>)',
+        lambda m: f"{m.group(1)}{today_label}{m.group(2)}",
+        html,
+        count=1,
+        flags=re.S,
+    )
+
+
 def sync_index():
     articles = load_json(DATA_FILE, [])
     approved = [a for a in articles if a.get("status", "approved") == "approved"]
@@ -109,14 +123,20 @@ def sync_index():
         html,
         count=1,
     )
+    new_html = _update_masthead_date(new_html)
     INDEX_FILE.write_text(new_html, encoding="utf-8")
     gen_script = WEB_DIR / "generate_feeds.py"
     if gen_script.exists():
         import subprocess
         subprocess.run(["python", str(gen_script)], check=False)
     try:
-        import generate_feeds
-        generate_feeds.run_all()
+        import update_home_static
+        update_home_static.update_home(WEB_DIR)
+    except Exception:
+        pass
+    try:
+        import git_auto_sync
+        git_auto_sync.sync_to_github(interactive=False)
     except Exception:
         pass
 

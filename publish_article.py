@@ -31,7 +31,22 @@ def save_json(path: Path, data: list):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def sync_index():
+def update_masthead_date(html: str) -> str:
+    """상단 날짜(#today-date)를 한국시간(KST) 오늘 날짜로 갱신합니다."""
+    kst = datetime.timezone(datetime.timedelta(hours=9))
+    now = datetime.datetime.now(kst)
+    weekdays = ["월", "화", "수", "목", "금", "토", "일"]
+    today_label = f"{now.year}년 {now.month}월 {now.day}일 ({weekdays[now.weekday()]})"
+    return re.sub(
+        r'(<div id="today-date"[^>]*>).*?(</div>)',
+        lambda m: f"{m.group(1)}{today_label}{m.group(2)}",
+        html,
+        count=1,
+        flags=re.S,
+    )
+
+
+def sync_index(auto_push: bool = True):
     """승인 완료된 articles.json 만 index.html에 반영합니다."""
     articles = load_json(DATA_FILE)
     approved = [a for a in articles if a.get("status", "approved") == "approved"]
@@ -43,13 +58,26 @@ def sync_index():
         html,
         count=1,
     )
+    new_html = update_masthead_date(new_html)
     INDEX_FILE.write_text(new_html, encoding="utf-8")
     try:
         import generate_feeds
         generate_feeds.run_all()
     except Exception as exc:
         print(f"⚠️ 정적 기사·사이트맵·RSS 갱신 중 경고: {exc}")
+    try:
+        import update_home_static
+        update_home_static.update_home(WEB_DIR)
+    except Exception as exc:
+        print(f"⚠️ 홈 정적 SEO 갱신 중 경고: {exc}")
     print(f"✅ 발행인 승인 기사 {len(approved)}건을 홈페이지(index.html) 및 기사 정적 페이지·사이트맵·RSS에 반영했습니다.")
+    if auto_push:
+        try:
+            import git_auto_sync
+            ok, msg = git_auto_sync.sync_to_github(interactive=False)
+            print(msg if ok else f"ℹ️ GitHub 자동 푸시 대기: {msg}")
+        except Exception as exc:
+            print(f"⚠️ GitHub 자동 동기화 중 경고: {exc}")
 
 
 def list_pending():

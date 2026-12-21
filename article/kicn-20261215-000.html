@@ -26,13 +26,15 @@
 
   <style>
     :root {
-      --navy: #16367A;
-      --gold: #9A7225;
-      --bg: #FBF9F4;
+      --navy: #122D6E;
+      --navy-light: #1E4499;
+      --gold: #D49A1A;
+      --bg: #FFF5CC;
       --paper: #FFFFFF;
-      --ink: #1C2331;
-      --muted: #5A6475;
-      --line: #E3DDD2;
+      --ink: #141B2D;
+      --muted: #4A5568;
+      --line: #122D6E;
+      --line-soft: #D6DFEE;
     }
     * { box-sizing: border-box; }
     body {
@@ -47,13 +49,17 @@
     body.font-xl { font-size: 21px; }
     a { color: var(--navy); }
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
       background: var(--navy);
       color: #fff;
-      padding: 12px 16px;
-      border-bottom: 3px solid var(--gold);
+      padding: 10px 16px;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 3px 12px rgba(18, 45, 110, 0.24);
     }
     .topbar-inner {
-      max-width: 820px;
+      max-width: 1290px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -65,12 +71,30 @@
       color: #fff;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
-    .home-link:hover { text-decoration: underline; }
+    .home-link:hover { text-decoration: none; opacity: 0.92; }
+    .topbar-ci {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: #FFFDF7;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .topbar-badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
     .font-controls {
       display: inline-flex;
       align-items: center;
@@ -103,19 +127,20 @@
     }
     .article-card {
       background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 28px 26px;
-      box-shadow: 0 4px 18px rgba(22, 54, 122, 0.05);
+      border: 2px solid var(--navy);
+      border-top: 6px solid var(--navy);
+      border-radius: 12px;
+      padding: 30px 28px;
+      box-shadow: 0 6px 0 rgba(18, 45, 110, 0.14);
     }
     .badge {
       display: inline-block;
-      background: #EEF4FA;
+      background: #FFF5CC;
       color: var(--navy);
-      border: 1px solid #C9D8EE;
+      border: 1.5px solid var(--navy);
       font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
+      font-weight: 800;
+      padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
@@ -137,13 +162,94 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px 14px;
-      padding: 10px 0 16px;
-      margin-bottom: 18px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      padding: 10px 0 14px;
+      margin-bottom: 14px;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
       font-size: 0.86rem;
       color: var(--muted);
     }
+    /* 6채널 소셜·메신저 공유 바 */
+    .share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 18px;
+      padding: 10px 12px;
+      background: #F8FAFE;
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+    }
+    .share-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-right: 4px;
+    }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      line-height: 1.3;
+    }
+    .share-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .share-fb { background: #1877F2; color: #FFFFFF; }
+    .share-kakao { background: #FEE500; color: #191919; border-color: #E5CD00; }
+    .share-tg { background: #229ED9; color: #FFFFFF; }
+    .share-x { background: #111827; color: #FFFFFF; }
+    .share-mail { background: var(--navy); color: #FFFFFF; }
+    .share-copy { background: #FFF5CC; color: var(--navy); border-color: var(--navy); }
+    .share-toast {
+      width: 100%;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #1F5B4E;
+      display: none;
+      margin-top: 2px;
+    }
+    .struct-label {
+      display: inline-block;
+      background: var(--navy);
+      color: #FFF5CC;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .struct-label.yama-lbl {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .struct-label.body-lbl {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .video-box {
+      margin: 22px auto 26px; max-width: 420px; text-align: center;
+    }
+    .video-label {
+      font-weight: 700; font-size: 15px; color: #7a3b12; margin-bottom: 8px;
+    }
+    .video-frame {
+      position: relative; width: 100%; padding-top: 177.78%;
+      background: #000; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .video-frame iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    }
+    .video-link { margin-top: 8px; font-size: 14px; }
+    .video-link a { color: #1a5bb5; text-decoration: none; }
     .audio-box {
       margin: 0 0 20px;
       padding: 12px 14px;
@@ -162,20 +268,45 @@
       height: 40px;
     }
     .lead-box {
-      background: #F8FAFC;
-      border-left: 4px solid var(--navy);
-      padding: 14px 16px;
-      border-radius: 0 10px 10px 0;
-      margin-bottom: 20px;
+      background: #F4F7FF;
+      border: 1.5px solid var(--navy);
+      border-left: 6px solid var(--navy);
+      padding: 16px 18px;
+      border-radius: 8px;
+      margin-bottom: 18px;
       font-weight: 600;
-      color: #1E293B;
+      color: #141B2D;
+    }
+    .yama-box {
+      background: #FFFBE6;
+      border: 1.5px solid var(--navy);
+      border-left: 6px solid var(--gold);
+      padding: 16px 18px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+      color: #141B2D;
+    }
+    .yama-hook {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(18, 45, 110, 0.25);
+      font-size: 0.93rem;
+      color: #2B3B5E;
+    }
+    .body-section-head {
+      margin: 22px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     .summary-box {
       background: #FFFDF7;
-      border: 1px solid #EADFC4;
+      border: 1.5px solid var(--line-soft);
       border-radius: 10px;
       padding: 14px 18px;
-      margin-bottom: 22px;
+      margin: 22px 0;
     }
     .summary-box ul {
       margin: 6px 0 0;
@@ -185,22 +316,6 @@
       margin-bottom: 6px;
       font-size: 0.94rem;
     }
-    .video-box {
-      margin: 22px auto 26px; max-width: 420px; text-align: center;
-    }
-    .video-label {
-      font-weight: 700; font-size: 15px; color: #7a3b12; margin-bottom: 8px;
-    }
-    .video-frame {
-      position: relative; width: 100%; padding-top: 177.78%;
-      background: #000; border-radius: 10px; overflow: hidden;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
-    }
-    .video-frame iframe {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    }
-    .video-link { margin-top: 8px; font-size: 14px; }
-    .video-link a { color: #1a5bb5; text-decoration: none; }
     .hero-figure {
       margin: 0 0 22px;
       text-align: center;
@@ -220,17 +335,151 @@
       text-align: left;
       line-height: 1.5;
     }
-    .article-body h2 {
-      margin: 26px 0 10px;
-      font-size: 1.18rem;
+    .section-toc-box {
+      background: #F4F7FF;
+      border: 1.5px solid var(--navy);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 0 0 18px;
+    }
+    .section-toc-title {
+      font-size: 0.84rem;
+      font-weight: 800;
       color: var(--navy);
-      border-left: 4px solid var(--gold);
-      padding-left: 10px;
+      margin-bottom: 8px;
+    }
+    .section-toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .section-toc-list a {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1px solid #BFD0ED;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .section-toc-list a:hover { background: var(--navy); color: #FFF5CC; }
+    .article-body h2 {
+      margin: 28px 0 12px;
+      padding: 8px 12px;
+      font-size: 1.15rem;
+      color: var(--navy);
+      background: #F4F7FF;
+      border-left: 5px solid var(--gold);
+      border-bottom: 1.5px solid var(--line-soft);
+      border-radius: 0 8px 8px 0;
       line-height: 1.45;
+      scroll-margin-top: 76px;
+    }
+    .sec-num {
+      display: inline-block;
+      background: var(--navy);
+      color: #FFF5CC;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: 1px;
     }
     .article-body p {
-      margin: 0 0 16px;
+      margin: 0 0 17px;
       word-break: keep-all;
+    }
+    .extra-visuals {
+      margin: 22px 0 10px;
+      display: grid;
+      gap: 16px;
+    }
+    .bottom-toc-box {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 2px solid var(--navy);
+      border-top: 5px solid var(--navy);
+      border-radius: 12px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 5px 0 rgba(18, 45, 110, 0.12);
+      scroll-margin-top: 76px;
+    }
+    .bottom-toc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .bottom-toc-head h2 {
+      margin: 0;
+      font-size: 1.06rem;
+      color: var(--navy);
+    }
+    .toc-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+    }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      background: #FAFCFF;
+      font-size: 0.84rem;
+      line-height: 1.42;
+    }
+    .toc-item.toc-current {
+      background: #FFF5CC;
+      border: 1.5px solid var(--navy);
+      font-weight: 700;
+    }
+    .toc-num {
+      flex-shrink: 0;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: var(--navy);
+      color: #FFF5CC;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .toc-body { min-width: 0; flex: 1; }
+    .toc-meta {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .toc-body a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      word-break: keep-all;
+    }
+    .toc-body a:hover { color: var(--navy); text-decoration: underline; }
+    @media (max-width: 720px) {
+      .toc-grid { grid-template-columns: 1fr; }
     }
     .glossary-box {
       margin-top: 24px;
@@ -465,7 +714,7 @@
       }
       .article-wrap { max-width: none; margin: 0; padding: 0; }
       .ad-rail { display: block; min-width: 0; }
-      .ad-rail-inner { position: sticky; top: 18px; }
+      .ad-rail-inner { position: sticky; top: 72px; }
       .ad-bottom { display: none; }
     }
     @media (max-width: 640px) {
@@ -489,8 +738,9 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="home-link" href="/">← 경인기독교신문 smallact 홈</a>
+      <a class="home-link" href="/"><img src="../assets/ci/kicn_ci_symbol.png?v=3" alt="경인기독교신문 CI" class="topbar-ci" /><span>경인기독교신문</span><span class="topbar-badge">smallact</span></a>
       <div class="font-controls">
+        <a class="font-btn" href="#bottom-toc" style="text-decoration:none;">📑 목차</a>
         <span>글자:</span>
         <button type="button" class="font-btn active" onclick="setSize('normal', this)">보통</button>
         <button type="button" class="font-btn" onclick="setSize('lg', this)">크게</button>
@@ -514,12 +764,25 @@
         <span><strong>읽기 시간:</strong> 6분</span>
       </div>
 
+      <div class="share-bar" aria-label="기사 공유">
+        <span class="share-label">공유하기</span>
+        <button type="button" class="share-btn share-fb" onclick="shareFacebook()">📘 페이스북</button>
+        <button type="button" class="share-btn share-kakao" onclick="shareKakao()">💬 카카오톡</button>
+        <button type="button" class="share-btn share-tg" onclick="shareTelegram()">✈️ 텔레그램</button>
+        <button type="button" class="share-btn share-x" onclick="shareTwitter()">𝕏 트위터</button>
+        <button type="button" class="share-btn share-mail" onclick="shareEmail()">✉️ 이메일</button>
+        <button type="button" class="share-btn share-copy" onclick="copyLink()">🔗 링크 복사</button>
+        <div class="share-toast" id="share-toast" role="status"></div>
+      </div>
+
       
-      <div class="lead-box">과학기술정보통신부와 국내 주요 민간 기업들이 손잡고 만든 전 국민 무료 한국형 인공지능(AI) 비서 ‘모두의 AI(모두아이)’가 15일 오전 10시 공식 출범했다. SK텔레콤(‘에이닷올’), 카카오(‘톡톡박사’), KT(‘이음큐브’) 3개 컨소시엄이 전화·문자·카카오톡·IPTV(TV)로 구독료 없는 AI 혜택을 열었지만, 출시 첫날 접속 오류와 장기 재정 부담, 그리고 올해 1월 시행된 「AI 기본법」과 AI 윤리 법령상의 책임·개인정보 보호 과제가 핵심 쟁점으로 떠올랐다.</div>
-      <div class="summary-box"><strong>핵심 요약</strong><ul><li>12월 15일 오전 10시 ‘모두의 AI’ 3종 동시 출시: SKT ‘에이닷올’(전화 1532-1000·공공증명서 79종·전화대행), 카카오 ‘톡톡박사’(카톡 내 KTX·정부혜택 선톡), KT ‘이음큐브’(전화 100번·지니TV·청약/복지 7대 영역)</li><li>장점: 어르신·디지털 취약계층 접근성 극대화·구독료 무료·실행형 에이전트 / 단점: 첫날 트래픽 폭주·‘검색 도구 사용량 제한’ 오류·초기 완성도 격차·국책 예산·GPU 장기 지속성 우려</li><li>「AI 기본법」(2026.1.22 시행)·AI 윤리 4대 과제: ① 고영향 AI 오안내 책임 주체 ② AI 전화대행·딥페이크 사전고지/워터마크 ③ 민감 개인정보 재학습 차단 ④ 개별법 중복·계도기간 중 피해구제 일원화</li></ul></div>
+      <section class="lead-box" aria-label="리드"><div class="struct-label">① 리드 · 핵심 도입</div><div>과학기술정보통신부와 국내 주요 민간 기업들이 손잡고 만든 전 국민 무료 한국형 인공지능(AI) 비서 ‘모두의 AI(모두아이)’가 15일 오전 10시 공식 출범했다. SK텔레콤(‘에이닷올’), 카카오(‘톡톡박사’), KT(‘이음큐브’) 3개 컨소시엄이 전화·문자·카카오톡·IPTV(TV)로 구독료 없는 AI 혜택을 열었지만, 출시 첫날 접속 오류와 장기 재정 부담, 그리고 올해 1월 시행된 「AI 기본법」과 AI 윤리 법령상의 책임·개인정보 보호 과제가 핵심 쟁점으로 떠올랐다.</div></section>
+      <section class="yama-box" aria-label="야마"><div class="struct-label yama-lbl">② 야마 · 핵심 주제</div><div>전 국민 무료 ‘모두의 AI’ 3종의 구체적 기능과 장점·단점을 냉정하게 따져 보고, 2026년 시행된 「AI 기본법」·국가인공지능위원회·AI 윤리 기준에 비춰 고영향 AI 책임·사전 고지·개인정보 보호·계도기간 피해 구제 등 4대 법령 과제를 심층 진단한다.</div><div class="yama-hook"><strong>한 줄 시선:</strong> 오늘 오전 10시 전 국민에게 무료 개방된 ‘모두의 AI’, 전화·카톡·TV로 어떻게 쓰고 무엇이 좋고 부족한지, 그리고 AI 기본법·윤리 법령에서 꼭 챙겨야 할 4가지 문제점을 한눈에 풀어드립니다.</div></section>
       <figure class="hero-figure"><img src="../assets/visual_20261215/visual_20261215_ai_nation.jpg" alt="전 국민 무료 ‘모두의 AI’ 오늘 출범… 3사 기능·장단점과 「AI 기본법」·윤리 4대 법령 과제" width="1200" height="675" loading="lazy" /><figcaption>[1면 신문 삽화] 2026년 12월 15일 ‘모두의 AI’ 출범 — 어르신부터 청년·어린이까지 따뜻한 기술로 연결하되 법치의 저울과 AI 윤리의 방패로 균형을 지켜야 한다 (일러스트=경인기독교신문 편집국 미술·디자인부)</figcaption></figure>
       
 
+      <div class="body-section-head"><span class="struct-label body-lbl" style="margin:0;">③ 보충 줄거리 · 상세 보도</span></div>
+      
       <div class="article-body">
         <p>15일 오전 10시 정식 출시된 ‘모두의 AI’는 단일 앱이 아니라 국민 생활 접점에 맞춘 3대 컨소시엄 서비스로 문을 열었다. SK텔레콤의 ‘에이닷올(A.ll)’은 통신사와 무관하게 전용번호(1532-1000)로 전화·문자만 보내면 이용자 승인을 받아 식당 예약 등을 대신 전화해 주는 ‘에이전트콜(전화 대행)’과 주민등록등본 등 공공증명서 79종 발급, KTX 예매를 지원한다. 카카오의 ‘톡톡박사’는 카나나와 LG 엑사원 모델 등을 기반으로 별도 앱 설치 없이 카카오톡 안에서 바로 공공시설·KTX 예약과 한글 문서 편집을 돕고 맞춤형 정부 지원 혜택을 먼저 알려 주는 ‘선톡’ 기능을 제공한다. KT의 ‘이음큐브’는 앱·웹은 물론 전화(100번)와 지니TV(IPTV)로 부동산 청약 공고 분석, 출산·육아·금융·복지 등 7대 생활 영역 전문 안내를 지원한다.</p>
         <p>가장 큰 장점은 압도적인 접근성과 실행력이다. 낯선 외국 AI 앱을 설치하거나 월 수만 원의 구독료를 내지 않고도 어르신과 디지털 취약계층이 평소 쓰던 전화·문자·카카오톡·TV로 무료 이용할 수 있다. 단순한 질의응답을 넘어 증명서 발급과 예약·결제 등 다단계 일상 업무를 직접 처리해 주는 ‘에이전트(이용자 지시에 따라 실제 예약·발급·결제까지 단계적으로 대신 실행하는 인공지능)’ 기능을 국내 행정·복지 제도에 맞춰 구현한 점도 돋보인다.</p>
@@ -528,7 +791,9 @@
         <p>둘째, 투명성과 딥페이크·사칭 방지 문제다. AI 기본법은 AI 기반 서비스 사전 고지와 실제 사람과 구분하기 어려운 가상 음성·영상 결과물의 워터마크(인공지능이 만든 결과물임을 사람과 기계가 알아볼 수 있도록 넣는 표시) 의무를 규정하고 위반 시 과태료를 부과한다. AI가 사람 대신 전화를 거는 ‘에이전트콜’이 확산될수록 통화 상대방에게 AI임을 명확히 알리는 기준과 함께, 이를 악용한 신종 보이스피싱·공공기관 사칭을 막을 안전장치가 필수적이다.</p>
         <p>셋째, 개인정보 보호와 개별법 충돌 과제다. 주민등록등본 79종 발급과 건강·복지·금융 상담이 민간 3사 플랫폼에 집중되는 만큼, 「개인정보 보호법」과 연계해 국민의 민감 대화와 행정 서류가 상업적 AI 재학습이나 마케팅에 쓰이지 않도록 철저한 분리·감사가 뒷받침돼야 한다. 넷째, 의료·금융·부동산 개별법과의 중복 규제를 정비하고, 정부가 산업계 적응을 위해 운영 중인 ‘1년 이상 계도기간’ 중에도 전 국민 대상 공공 AI 서비스만큼은 이용자 피해 구제 창구가 빈틈없이 작동하도록 보완해야 한다.</p>
       </div>
+      
 
+      <div class="summary-box"><strong>핵심 요약</strong><ul><li>12월 15일 오전 10시 ‘모두의 AI’ 3종 동시 출시: SKT ‘에이닷올’(전화 1532-1000·공공증명서 79종·전화대행), 카카오 ‘톡톡박사’(카톡 내 KTX·정부혜택 선톡), KT ‘이음큐브’(전화 100번·지니TV·청약/복지 7대 영역)</li><li>장점: 어르신·디지털 취약계층 접근성 극대화·구독료 무료·실행형 에이전트 / 단점: 첫날 트래픽 폭주·‘검색 도구 사용량 제한’ 오류·초기 완성도 격차·국책 예산·GPU 장기 지속성 우려</li><li>「AI 기본법」(2026.1.22 시행)·AI 윤리 4대 과제: ① 고영향 AI 오안내 책임 주체 ② AI 전화대행·딥페이크 사전고지/워터마크 ③ 민감 개인정보 재학습 차단 ④ 개별법 중복·계도기간 중 피해구제 일원화</li></ul></div>
       <div class="glossary-box"><h3>📘 쉬운 용어 사전</h3><ul><li><strong>AI 에이전트(실행형 비서)</strong>: 단순 질문 답변을 넘어 이용자 승인을 받아 예약·증명서 발급·예매 등 실제 업무를 대신 수행해 주는 인공지능</li><li><strong>고영향 AI</strong>: 「AI 기본법」상 의료·금융·채용·복지 등 사람의 생명·안전·기본권에 중대한 영향을 미쳐 위험관리·인간 감독·5년 기록 보관 의무가 부여되는 AI</li><li><strong>워터마크(AI 표시 의무)</strong>: 딥페이크 영상·음성·이미지 등 인공지능 생성 결과물임을 이용자가 쉽게 알 수 있도록 넣는 가시적·가청적·기계판독 표시</li><li><strong>국가인공지능위원회</strong>: 「AI 기본법」에 따라 대통령 직속으로 설치되어 국가 AI 기본계획과 진흥·신뢰 정책을 총괄하는 컨트롤타워</li></ul></div>
 
       <div class="source-box">
@@ -538,14 +803,92 @@
 
       <section class="related-box" aria-label="관련기사">
   <h2>관련기사</h2>
-  <ul class="related-list"><li><a href="/article/kicn-20261216-007.html"><span class="rel-sec">경제·산업</span> [AI 쉬운 해설] 여섯 명이 만든 AI 비서 ‘피클’, 두 달 만에 100만 명 돌파… 그런데 ‘내 기억(데이터)’은 미국 서버에 있다</a><span class="rel-date">2026-12-16</span></li><li><a href="/article/kicn-20261213-003.html"><span class="rel-sec">경제·산업</span> 광역시 재정자립도 1위 인천, 왜 살림은 빠듯한가… ‘복지 최하위’ 오해 풀고 자주재원 열어야</a><span class="rel-date">2026-12-13</span></li><li><a href="/article/kicn-20261216-011.html"><span class="rel-sec">경제·산업</span> [경제·시장] 김용범 자본시장 대전환위, ‘주가 누르기 방지’ 2호 과제 본격 협의… 재경부와 편법 승계 허점 보완 논의</a><span class="rel-date">2026-12-16</span></li><li><a href="/article/kicn-20261216-009.html"><span class="rel-sec">경제·산업</span> [1면 톱·국토교통부] ‘2026 주거복지 페스타’ 개막·표준주택 공시가 2.83%↑… “전세사기 불안·청년 주거난, 현장서 해법 찾는다”</a><span class="rel-date">2026-12-16</span></li><li><a href="/article/kicn-20261216-008.html"><span class="rel-sec">경제·산업</span> [2026 귀속 연말정산] 82.7만 명에 카톡 ‘맞춤형 세금혜택’ 안내… 주말부부 월세 각자 공제·자녀 수 따라 카드 공제 최대 400만 원</a><span class="rel-date">2026-12-16</span></li></ul>
+  <ul class="related-list"><li><a href="/article/kicn-20261216-007.html"><span class="rel-sec">경제·산업</span> [AI 쉬운 해설] 여섯 명이 만든 AI 비서 ‘피클’, 두 달 만에 100만 명 돌파… 그런데 ‘내 기억(데이터)’은 미국 서버에 있다</a><span class="rel-date">2026-12-16</span></li><li><a href="/article/kicn-20261213-003.html"><span class="rel-sec">경제·산업</span> 광역시 재정자립도 1위 인천, 왜 살림은 빠듯한가… ‘복지 최하위’ 오해 풀고 자주재원 열어야</a><span class="rel-date">2026-12-13</span></li><li><a href="/article/kicn-20261218-004.html"><span class="rel-sec">경제·산업</span> 수출 100.2% 급증에도 소비 ‘다소 주춤’ 하향… 연말 한국경제 내수·자본시장·한은 이전 삼중 과제</a><span class="rel-date">2026-12-18</span></li><li><a href="/article/kicn-20261216-011.html"><span class="rel-sec">경제·산업</span> [경제·시장] 김용범 자본시장 대전환위, ‘주가 누르기 방지’ 2호 과제 본격 협의… 재경부와 편법 승계 허점 보완 논의</a><span class="rel-date">2026-12-16</span></li><li><a href="/article/kicn-20261221-006.html"><span class="rel-sec">경제·산업</span> 2027 정책금융 260조 5,000억 원 확정·비수도권 목표 43% 상향… 한은 이전 논란엔 BIS도 ‘독립성 원칙’ 강조</a><span class="rel-date">2026-12-21</span></li></ul>
 </section>
 
 
       <div class="bottom-nav">
         <a class="btn-home" href="/">← 경인기독교신문 smallact 전체 지면 보기</a>
+        <a class="btn-home" href="#bottom-toc" style="background:#D49A1A;color:#122D6E;">📑 전체 번호 목차 보기</a>
       </div>
     </article>
+    <section class="bottom-toc-box" id="bottom-toc" aria-label="전체 기사 번호별 목차">
+  <div class="bottom-toc-head"><h2>📑 경인기독교신문 번호별 전체 목차 (1 ~ 72번 · 클릭하면 바로 이동)</h2><a href="/" style="font-size:0.84rem;font-weight:700;text-decoration:none;">전체 지면 홈 →</a></div>
+  <ol class="toc-grid">
+    <li class="toc-item"><span class="toc-num">1</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-21</span><a href="kicn-20261221-010.html">법인 돈으로 산 외국 집 30채, 2조 8천억 원대 탈세 의혹… 국세청, 역외탈세 혐의자 46명 세무조사 착수</a></div></li>
+    <li class="toc-item"><span class="toc-num">2</span><div class="toc-body"><span class="toc-meta">사설·오피니언 · 2026-12-21</span><a href="kicn-20261221-009.html">[사설] ‘아날로그의 영성’과 ‘열린 구유’… 차가운 겨울, 가장 낮은 자리로 향하는 길</a></div></li>
+    <li class="toc-item"><span class="toc-num">3</span><div class="toc-body"><span class="toc-meta">문화·복지 · 2026-12-21</span><a href="kicn-20261221-008.html">‘6개월 대면 이력·초진 7일 제한’… 경인 복지시설 1만 1,730곳·1인 가구 237만 7,000가구 시대, 24일 비대면 진료가 마주한 문턱</a></div></li>
+    <li class="toc-item"><span class="toc-num">4</span><div class="toc-body"><span class="toc-meta">탐사·기획 · 2026-12-21</span><a href="kicn-20261221-007.html">평택 위험물 창고 붕괴 수색 종료·중대재해 수사 전환… 1차 부검 ‘복합적 영향 가능성’ 소견이 던진 산업안전 과제</a></div></li>
+    <li class="toc-item"><span class="toc-num">5</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-21</span><a href="kicn-20261221-006.html">2027 정책금융 260조 5,000억 원 확정·비수도권 목표 43% 상향… 한은 이전 논란엔 BIS도 ‘독립성 원칙’ 강조</a></div></li>
+    <li class="toc-item"><span class="toc-num">6</span><div class="toc-body"><span class="toc-meta">법조·인권 · 2026-12-21</span><a href="kicn-20261221-005.html">조희대 대법원장 탄핵심판 21일 답변서 제출 기한·국회 9인 대리인단 맞불… 29일 첫 준비기일 앞두고 판사회의 확산</a></div></li>
+    <li class="toc-item"><span class="toc-num">7</span><div class="toc-body"><span class="toc-meta">사회·민생 · 2026-12-21</span><a href="kicn-20261221-004.html">1,092건 장부 훑어 17억 원 규모 의심 사례 52건 적발… 특별교부세 4억 원 확보한 인천, 검단 770m 길 열고 돌봄 99.8%로 잇다</a></div></li>
+    <li class="toc-item"><span class="toc-num">8</span><div class="toc-body"><span class="toc-meta">정치·국회 · 2026-12-21</span><a href="kicn-20261221-003.html">마러라고 ‘라이브러리 바’ 1시간의 행간… 한국 ‘핵잠·2028 전작권’ 제안에 미국 상무장관 배석해 ‘90억 달러 무역적자·방위비’ 맞불</a></div></li>
+    <li class="toc-item"><span class="toc-num">9</span><div class="toc-body"><span class="toc-meta">종교·교계 · 2026-12-21</span><a href="kicn-20261221-002.html">AI·성과주의 시대에 교계가 꺼낸 ‘아날로그의 영성·열린 구유’… 2026 성탄 메시지, 청년·노동자·고독한 이웃 향했다</a></div></li>
+    <li class="toc-item"><span class="toc-num">10</span><div class="toc-body"><span class="toc-meta">국제·교황청 · 2026-12-21</span><a href="kicn-20261221-001.html">‘700여 명 사면’과 ‘최소 19명 참사’ 사이… 레오 14세 교황, 성탄 앞두고 ‘새로운 시작’ 외치다</a></div></li>
+    <li class="toc-item"><span class="toc-num">11</span><div class="toc-body"><span class="toc-meta">종교·교계 · 2026-12-20</span><a href="kicn-20261220-001.html">그가 그린 지도, 130년 뒤 발견되다</a></div></li>
+    <li class="toc-item"><span class="toc-num">12</span><div class="toc-body"><span class="toc-meta">문화·복지 · 2026-12-19</span><a href="kicn-20261219-001.html">“한 해 수고한 이에게 그림 한 점”… KMJ아트갤러리, 성탄 선물展으로 문턱 낮췄다</a></div></li>
+    <li class="toc-item"><span class="toc-num">13</span><div class="toc-body"><span class="toc-meta">사설·오피니언 · 2026-12-18</span><a href="kicn-20261218-009.html">[사설] ‘내면의 공허’와 ‘고립’을 채우는 힘, 동행과 돌봄의 공동체로</a></div></li>
+    <li class="toc-item"><span class="toc-num">14</span><div class="toc-body"><span class="toc-meta">문화·복지 · 2026-12-18</span><a href="kicn-20261218-008.html">걷기실천율 52.0% 역대 최고에도 성인 비만율 35.7%… 65세 이상 노쇠 9.1% 첫 공개</a></div></li>
+    <li class="toc-item"><span class="toc-num">15</span><div class="toc-body"><span class="toc-meta">탐사·기획 · 2026-12-18</span><a href="kicn-20261218-007.html">평택 위험물 창고 20m 선반 붕괴 밤샘 수색… 경기권 ‘건설안전 미흡’·화학안전망 과제 겹쳐</a></div></li>
+    <li class="toc-item"><span class="toc-num">16</span><div class="toc-body"><span class="toc-meta">법조·인권 · 2026-12-18</span><a href="kicn-20261218-006.html">서울중앙·남부·북부지법 잇단 ‘전체판사회의’ 소집… 사법부 독립 논의 일선 확산</a></div></li>
+    <li class="toc-item"><span class="toc-num">17</span><div class="toc-body"><span class="toc-meta">정치·국회 · 2026-12-18</span><a href="kicn-20261218-005.html">한미 정상회담 D-1 정부·국회 외교안보 총력전… 北인권결의안 10년 만 표결 채택 변수 부상</a></div></li>
+    <li class="toc-item"><span class="toc-num">18</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-18</span><a href="kicn-20261218-004.html">수출 100.2% 급증에도 소비 ‘다소 주춤’ 하향… 연말 한국경제 내수·자본시장·한은 이전 삼중 과제</a></div></li>
+    <li class="toc-item"><span class="toc-num">19</span><div class="toc-body"><span class="toc-meta">사회·민생 · 2026-12-18</span><a href="kicn-20261218-003.html">인천시, ‘고립에서 연결로’ 정책토론회 개최… ‘통합돌봄국·외로움대응과’ 돌봄 체계 모색</a></div></li>
+    <li class="toc-item"><span class="toc-num">20</span><div class="toc-body"><span class="toc-meta">종교·교계 · 2026-12-18</span><a href="kicn-20261218-002.html">인천시·천주교 인천교구, ‘2027 세계청년대회’·‘이승훈 역사문화체험관’ 손잡았다</a></div></li>
+    <li class="toc-item"><span class="toc-num">21</span><div class="toc-body"><span class="toc-meta">국제·교황청 · 2026-12-18</span><a href="kicn-20261218-001.html">레오 14세 교황 “어느 누구도 실패로 규정되지 않는다”… 중독 치유 연대와 ‘나서는 용기’ 당부</a></div></li>
+    <li class="toc-item"><span class="toc-num">22</span><div class="toc-body"><span class="toc-meta">사회·민생 · 2026-12-17</span><a href="kicn-20261217-010.html">“집 걱정, 이제 동네에서 상담하세요” … 경기도 31개 시군 전역에 주거복지센터 문 열었다</a></div></li>
+    <li class="toc-item"><span class="toc-num">23</span><div class="toc-body"><span class="toc-meta">탐사·기획 · 2026-12-17</span><a href="kicn-20261217-009.html">법 집행·인권기관의 역설… 감사원 ‘D등급’·권익위 ‘5등급’ 동반 낙제점</a></div></li>
+    <li class="toc-item"><span class="toc-num">24</span><div class="toc-body"><span class="toc-meta">사설·오피니언 · 2026-12-17</span><a href="kicn-20261217-008.html">[사설] 기술의 무장해제와 예방의 정치, 성탄의 빛으로 위기를 비추라</a></div></li>
+    <li class="toc-item"><span class="toc-num">25</span><div class="toc-body"><span class="toc-meta">종교·교계 · 2026-12-17</span><a href="kicn-20261217-007.html">AI 시대, 인간다움과 약자 돌봄의 빛… 한국교회 2026 성탄 메시지 한목소리</a></div></li>
+    <li class="toc-item"><span class="toc-num">26</span><div class="toc-body"><span class="toc-meta">문화·복지 · 2026-12-17</span><a href="kicn-20261217-006.html">‘선교·교육·의료의 터전’ 순천 매산등, 국가등록문화유산 됐다</a></div></li>
+    <li class="toc-item"><span class="toc-num">27</span><div class="toc-body"><span class="toc-meta">법조·인권 · 2026-12-17</span><a href="kicn-20261217-005.html">인권위, 서울여대 ‘기독교인 교원 채용 제한’ 시정권고 불수용 공표… “고용 차별” vs “대학 자율성”</a></div></li>
+    <li class="toc-item"><span class="toc-num">28</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-17</span><a href="kicn-20261217-004.html">부실징후기업 308개사 ‘5년 내 최다’… 부동산업·중기 D등급 급증에 민생 여파 우려</a></div></li>
+    <li class="toc-item"><span class="toc-num">29</span><div class="toc-body"><span class="toc-meta">정치·국회 · 2026-12-17</span><a href="kicn-20261217-003.html">헌재 ‘조희대 탄핵’ 첫 전원평의 돌입… 여야, 헌재 앞·인천·국회서 총력전</a></div></li>
+    <li class="toc-item"><span class="toc-num">30</span><div class="toc-body"><span class="toc-meta">사회·민생 · 2026-12-17</span><a href="kicn-20261217-002.html">강화~고성 잇는 ‘동서평화물류고속도로’ 국가 고속도로 계획 반영… 문산~연천 조건부 신규사업 채택</a></div></li>
+    <li class="toc-item"><span class="toc-num">31</span><div class="toc-body"><span class="toc-meta">국제·교황청 · 2026-12-17</span><a href="kicn-20261217-001.html">레오 14세 교황 “AI 군사화 중단·구속력 있는 규범 세워야”… 성지 평화·공동 부활절도 연쇄 호소</a></div></li>
+    <li class="toc-item"><span class="toc-num">32</span><div class="toc-body"><span class="toc-meta">문화·복지 · 2026-12-16</span><a href="kicn-20261216-012.html">[보건·복지] ‘문신사법’ 하위법령 공청회 활발… 도수치료 관리급여 전환 후 청구 건수 30%·진료비 70% 급감</a></div></li>
+    <li class="toc-item"><span class="toc-num">33</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-16</span><a href="kicn-20261216-011.html">[경제·시장] 김용범 자본시장 대전환위, ‘주가 누르기 방지’ 2호 과제 본격 협의… 재경부와 편법 승계 허점 보완 논의</a></div></li>
+    <li class="toc-item"><span class="toc-num">34</span><div class="toc-body"><span class="toc-meta">사회·민생 · 2026-12-16</span><a href="kicn-20261216-010.html">[자치·민생] 행안부 ‘읍면동 자치·복지·안전 경진대회’ 본선… 부천·금천 등 8곳 경합·사회연대경제 107곳 130억 지원</a></div></li>
+    <li class="toc-item"><span class="toc-num">35</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-16</span><a href="kicn-20261216-009.html">[1면 톱·국토교통부] ‘2026 주거복지 페스타’ 개막·표준주택 공시가 2.83%↑… “전세사기 불안·청년 주거난, 현장서 해법 찾는다”</a></div></li>
+    <li class="toc-item"><span class="toc-num">36</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-16</span><a href="kicn-20261216-008.html">[2026 귀속 연말정산] 82.7만 명에 카톡 ‘맞춤형 세금혜택’ 안내… 주말부부 월세 각자 공제·자녀 수 따라 카드 공제 최대 400만 원</a></div></li>
+    <li class="toc-item"><span class="toc-num">37</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-16</span><a href="kicn-20261216-007.html">[AI 쉬운 해설] 여섯 명이 만든 AI 비서 ‘피클’, 두 달 만에 100만 명 돌파… 그런데 ‘내 기억(데이터)’은 미국 서버에 있다</a></div></li>
+    <li class="toc-item"><span class="toc-num">38</span><div class="toc-body"><span class="toc-meta">사설·오피니언 · 2026-12-16</span><a href="kicn-20261216-006.html">[사설] 바티칸에 빛난 ‘오방색 평화의 빛’과 마이애미 G20 외교… 갈등의 겨울 넘어 국익과 화해로</a></div></li>
+    <li class="toc-item"><span class="toc-num">39</span><div class="toc-body"><span class="toc-meta">문화·복지 · 2026-12-16</span><a href="kicn-20261216-005.html">성탄 밤 울려 퍼질 ‘2026 바흐 성탄 오라토리오’… 서울 종로본당 사흘간 연주·한국교회 성탄 나눔 확산</a></div></li>
+    <li class="toc-item"><span class="toc-num">40</span><div class="toc-body"><span class="toc-meta">사회·민생 · 2026-12-16</span><a href="kicn-20261216-004.html">한준호 신임 행안부 장관, 취임식 미루고 현장 점검·국무회의 첫 행보… 겨울비·강원 산지 폭설 안전 주의</a></div></li>
+    <li class="toc-item"><span class="toc-num">41</span><div class="toc-body"><span class="toc-meta">정치·국회 · 2026-12-16</span><a href="kicn-20261216-003.html">대법원장 탄핵소추 정면 충돌… 국민의힘 ‘대국민 보고대회’·야권 시·도지사 중단 촉구 vs 민주당 여론전</a></div></li>
+    <li class="toc-item"><span class="toc-num">42</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-16</span><a href="kicn-20261216-002.html">[외교·통일] 마이애미 G20 한·중 약식 회동·북한 ‘핵무력’ 담화 분석… 트럼프, 한·일에 ‘알래스카 LNG 투자’ 거론</a></div></li>
+    <li class="toc-item"><span class="toc-num">43</span><div class="toc-body"><span class="toc-meta">국제·교황청 · 2026-12-16</span><a href="kicn-20261216-001.html">바티칸 성 베드로 광장 밝힌 ‘K-구유 &lt;평화의 빛&gt;’… 대한민국 주빈국 참여·레오 14세 교황 깜짝 방문</a></div></li>
+    <li class="toc-item"><span class="toc-num">44</span><div class="toc-body"><span class="toc-meta">사설·오피니언 · 2026-12-15</span><a href="kicn-20261215-008.html">[사설] 사법부 격랑과 분열의 연말, ‘재소자가 빚은 성탄 구유’의 겸손과 법치의 균형을 되새기며</a></div></li>
+    <li class="toc-item"><span class="toc-num">45</span><div class="toc-body"><span class="toc-meta">종교·교계 · 2026-12-15</span><a href="kicn-20261215-007.html">성탄 앞둔 한국교회, 생명 수호·청년 팝업 ‘용기약국’·어둠 밝히는 성탄 연대 이어져</a></div></li>
+    <li class="toc-item"><span class="toc-num">46</span><div class="toc-body"><span class="toc-meta">사회·민생 · 2026-12-15</span><a href="kicn-20261215-006.html">인천시, 무인판매점 어린이기호식품 53건 정밀검사… “보존료·중금속 등 전 건 적합”</a></div></li>
+    <li class="toc-item"><span class="toc-num">47</span><div class="toc-body"><span class="toc-meta">정치·국회 · 2026-12-15</span><a href="kicn-20261215-005.html">인천 여야 의원 14명 전원 손잡고 ‘2028 G20 정상회의 인천 유치’ 국회토론회… 정국은 탄핵소추단·장외투쟁 격돌</a></div></li>
+    <li class="toc-item"><span class="toc-num">48</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-15</span><a href="kicn-20261215-004.html">2040 온실가스 80% 감축 ‘국가환경종합계획’ 의결… 국세청, 은닉재산 추적징수 강화</a></div></li>
+    <li class="toc-item"><span class="toc-num">49</span><div class="toc-body"><span class="toc-meta">희망·위로 · 2026-12-15</span><a href="kicn-20261215-003.html">“어디서든 보통의 삶을”… 인천시장애인주거전환지원센터, 내년 ‘자립지원법’ 앞두고 현장 지혜 모아</a></div></li>
+    <li class="toc-item"><span class="toc-num">50</span><div class="toc-body"><span class="toc-meta">법조·인권 · 2026-12-15</span><a href="kicn-20261215-002.html">대법원, 이상민 전 행안부 장관 징역 9년 확정… 헌재, 조희대 탄핵 주심 정계선 지정</a></div></li>
+    <li class="toc-item"><span class="toc-num">51</span><div class="toc-body"><span class="toc-meta">국제·교황청 · 2026-12-15</span><a href="kicn-20261215-001.html">레오 14세 교황 첫 추기경 7명 인선… 바티칸 성탄 구유엔 ‘재소자 손길’ 담아</a></div></li>
+    <li class="toc-item toc-current"><span class="toc-num">52</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-15</span><a href="kicn-20261215-000.html">전 국민 무료 ‘모두의 AI’ 오늘 출범… 3사 기능·장단점과 「AI 기본법」·윤리 4대 법령 과제</a></div></li>
+    <li class="toc-item"><span class="toc-num">53</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-14</span><a href="kicn-20261214-003.html">[★12:00 엠바고] 새해부터 하숙비·놀이방 이용료도 현금영수증 의무발행… 미발급 시 20% 가산세</a></div></li>
+    <li class="toc-item"><span class="toc-num">54</span><div class="toc-body"><span class="toc-meta">문화·복지 · 2026-12-14</span><a href="kicn-20261214-002.html">30년 모은 한국 서양화 136점 시민 품으로… 인천시·인주문화재단 미술품 기증 협약</a></div></li>
+    <li class="toc-item"><span class="toc-num">55</span><div class="toc-body"><span class="toc-meta">사회·민생 · 2026-12-14</span><a href="kicn-20261214-001.html">“방학에도 돌봄·끼니 걱정 덜게”… 인천시, 초등 ‘방학 틈새돌봄’ 78곳으로 2배 확대</a></div></li>
+    <li class="toc-item"><span class="toc-num">56</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-13</span><a href="kicn-20261213-003.html">광역시 재정자립도 1위 인천, 왜 살림은 빠듯한가… ‘복지 최하위’ 오해 풀고 자주재원 열어야</a></div></li>
+    <li class="toc-item"><span class="toc-num">57</span><div class="toc-body"><span class="toc-meta">국제·교황청 · 2026-12-13</span><a href="kicn-20261213-002.html">레오 14세 교황 “슬픔 앞에서도 주님 가까이 계심의 기쁨 청하자”</a></div></li>
+    <li class="toc-item"><span class="toc-num">58</span><div class="toc-body"><span class="toc-meta">사설·오피니언 · 2026-12-13</span><a href="kicn-20261213-001.html">[사설] 오만과 분열 넘어 ‘장엄한 인간성’ 회복할 때</a></div></li>
+    <li class="toc-item"><span class="toc-num">59</span><div class="toc-body"><span class="toc-meta">종교·교계 · 2026-12-12</span><a href="kicn-20261212-008.html">천주교 13일 ‘자선 주일’… “가장 큰 자선은 자신을 내주는 희생”</a></div></li>
+    <li class="toc-item"><span class="toc-num">60</span><div class="toc-body"><span class="toc-meta">국제·세계 · 2026-12-12</span><a href="kicn-20261212-007.html">유엔 “내년 구호자금 370억 달러 호소”… 41개국 1.48억 명 기로</a></div></li>
+    <li class="toc-item"><span class="toc-num">61</span><div class="toc-body"><span class="toc-meta">문화·복지 · 2026-12-12</span><a href="kicn-20261212-006.html">독감 입원 1주새 1,738명 ‘7년 최다’… 65세 이상이 68%</a></div></li>
+    <li class="toc-item"><span class="toc-num">62</span><div class="toc-body"><span class="toc-meta">사회·민생 · 2026-12-12</span><a href="kicn-20261212-005.html">장시간 노동 우려 사업장 절반 법 위반… 15곳선 수당 1억 미지급</a></div></li>
+    <li class="toc-item"><span class="toc-num">63</span><div class="toc-body"><span class="toc-meta">탐사·기획 · 2026-12-12</span><a href="kicn-20261212-004.html">감사원 ‘자체감사 성적표’ 첫 공개… 공수처·인권위 2년 연속 최하위</a></div></li>
+    <li class="toc-item"><span class="toc-num">64</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-12</span><a href="kicn-20261212-003.html">고위험 주담대 위험가중치 최대 4배… 기존 잔액도 소급</a></div></li>
+    <li class="toc-item"><span class="toc-num">65</span><div class="toc-body"><span class="toc-meta">법조·인권 · 2026-12-12</span><a href="kicn-20261212-002.html">헌재, ‘2026헌나1’ 심리 돌입… 정년 전 선고·대법 6대6 동수 변수</a></div></li>
+    <li class="toc-item"><span class="toc-num">66</span><div class="toc-body"><span class="toc-meta">정치·국회 · 2026-12-12</span><a href="kicn-20261212-001.html">헌정 첫 대법원장 탄핵 가결… 필리버스터 대치에 민생법안 ‘스톱’</a></div></li>
+    <li class="toc-item"><span class="toc-num">67</span><div class="toc-body"><span class="toc-meta">종교·교계 · 2026-12-11</span><a href="kicn-20261211-006.html">성탄절 앞둔 경인권 교회·성당, 추운 겨울 소외된 이웃 품는 ‘사랑의 나눔’ 발길 이어져</a></div></li>
+    <li class="toc-item"><span class="toc-num">68</span><div class="toc-body"><span class="toc-meta">법조·인권 · 2026-12-11</span><a href="kicn-20261211-005.html">“죄는 미워하되 사람은 긍휼히”… 경인기독교신문, 언론중재법·9대 윤리원칙 사전심의제 전면 가동</a></div></li>
+    <li class="toc-item"><span class="toc-num">69</span><div class="toc-body"><span class="toc-meta">경제·산업 · 2026-12-11</span><a href="kicn-20261211-004.html">연말 자동차세·세정 일정 꼼꼼히 챙기세요… 국세청 주간 보도계획과 소상공인 연말 체크리스트</a></div></li>
+    <li class="toc-item"><span class="toc-num">70</span><div class="toc-body"><span class="toc-meta">사회·민생 · 2026-12-11</span><a href="kicn-20261211-003.html">인천 ‘제물포구’ 출범 첫 연말… 생활 밀착 행정·복지 변화와 12월 3주 주요 시정 점검</a></div></li>
+    <li class="toc-item"><span class="toc-num">71</span><div class="toc-body"><span class="toc-meta">사설·오피니언 · 2026-12-11</span><a href="kicn-20261211-002.html">[사설] 솔로몬의 지혜로 본질을 보고, 지친 이웃에게 다시 일어설 힘을 주는 언론을 세우며</a></div></li>
+    <li class="toc-item"><span class="toc-num">72</span><div class="toc-body"><span class="toc-meta">희망·위로 · 2026-12-11</span><a href="kicn-20261211-001.html">“장애가 벽이 아니라 길이 되도록”… 인천 발달장애 청소년 수영팀과 부모들이 써 내려간 희망의 기록</a></div></li>
+  </ol>
+</section>
     </div>
     <aside class="ad-rail ad-rail-right" aria-label="광고"><div class="ad-rail-inner"><div class="ad-slot ad-slot--ktk" data-ad-slot="right" role="complementary" aria-label="김택근 변호사 사무소 광고"><span class="ad-chip">광고</span><a class="ad-link" href="/ad/kimtaekgeun-law.html" aria-label="김택근 변호사 사무소 상담 안내 페이지 열기"><div class="ad-eyebrow">김택근 변호사 사무소 · 서울 서초</div><div class="ad-badge">경인기독교신문 고문 변호사</div><div class="ad-title">가사·형사, 혼자 감당하지 않으셔도 됩니다</div><p class="ad-sub">가사법 중심 · 말하기 어려운 사건일수록 먼저 마음을 듣겠습니다</p><span class="ad-more">상담 안내 보기 →</span></a><a class="ad-call" href="tel:+821053516664"><span class="ad-call-label">1차 상담</span> <span class="ad-call-num">010-5351-6664</span></a><div class="ad-contact">권오준 실장</div><p class="ad-note">김택근 변호사 사무소 광고 · 상담이 결과를 보장하지는 않습니다</p></div></div></aside>
     <div class="ad-bottom" aria-label="광고"><div class="ad-slot ad-slot--placeholder" data-ad-slot="bottom" role="complementary" aria-label="광고 지면"><span class="ad-chip">광고</span><div class="ad-title">광고 지면</div><p class="ad-sub">이 자리에 광고가 들어갑니다</p></div></div>
@@ -577,6 +920,48 @@
       if (sz === 'xl') document.body.classList.add('font-xl');
       document.querySelectorAll('.font-btn').forEach(function(b) { b.classList.remove('active'); });
       if (btn) btn.classList.add('active');
+    }
+    var ARTICLE_SHARE_URL = 'https://smallact.kr/article/kicn-20261215-000.html';
+    var ARTICLE_SHARE_TITLE = document.title.replace(/\s*—\s*경인기독교신문.*$/, '');
+    function showShareToast(msg) {
+      var el = document.getElementById('share-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+    function copyTextSafe(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() { showShareToast(okMsg); }).catch(function() { showShareToast('🔗 기사 주소: ' + ARTICLE_SHARE_URL); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showShareToast(okMsg); } catch (e) { showShareToast('🔗 기사 주소: ' + ARTICLE_SHARE_URL); }
+        document.body.removeChild(ta);
+      }
+    }
+    function shareFacebook() {
+      window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(ARTICLE_SHARE_URL), '_blank', 'width=640,height=680,noopener,noreferrer');
+    }
+    function shareKakao() {
+      if (navigator.share) {
+        navigator.share({ title: ARTICLE_SHARE_TITLE, text: ARTICLE_SHARE_TITLE, url: ARTICLE_SHARE_URL }).catch(function(){});
+      } else {
+        copyTextSafe(ARTICLE_SHARE_TITLE + '\n' + ARTICLE_SHARE_URL, '✅ 제목과 주소가 복사되었습니다. 카카오톡 채팅창에 바로 붙여넣기 하세요!');
+      }
+    }
+    function shareTelegram() {
+      window.open('https://t.me/share/url?url=' + encodeURIComponent(ARTICLE_SHARE_URL) + '&text=' + encodeURIComponent(ARTICLE_SHARE_TITLE), '_blank', 'width=640,height=600,noopener,noreferrer');
+    }
+    function shareTwitter() {
+      window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(ARTICLE_SHARE_URL) + '&text=' + encodeURIComponent(ARTICLE_SHARE_TITLE), '_blank', 'width=640,height=520,noopener,noreferrer');
+    }
+    function shareEmail() {
+      location.href = 'mailto:?subject=' + encodeURIComponent(ARTICLE_SHARE_TITLE) + '&body=' + encodeURIComponent(ARTICLE_SHARE_TITLE + '\n\n' + ARTICLE_SHARE_URL);
+    }
+    function copyLink() {
+      copyTextSafe(ARTICLE_SHARE_URL, '✅ 기사 주소가 클립보드에 복사되었습니다!');
     }
   </script>
 </body>
