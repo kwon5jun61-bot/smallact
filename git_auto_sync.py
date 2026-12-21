@@ -37,11 +37,20 @@ def find_git() -> str | None:
     return None
 
 
-def _run_git(git: str, args: list[str], interactive: bool = False) -> subprocess.CompletedProcess:
+def _run_git(git: str, args: list[str], interactive: bool = False, stream: bool = False) -> subprocess.CompletedProcess:
     env = os.environ.copy()
-    if not interactive:
+    if interactive:
+        env.pop("GIT_TERMINAL_PROMPT", None)
+        env["GCM_INTERACTIVE"] = "always"
+    else:
         env["GIT_TERMINAL_PROMPT"] = "0"
         env["GCM_INTERACTIVE"] = "never"
+    if stream and interactive:
+        return subprocess.run(
+            [git, *args],
+            cwd=str(WEB_DIR),
+            env=env,
+        )
     return subprocess.run(
         [git, *args],
         cwd=str(WEB_DIR),
@@ -81,20 +90,20 @@ def sync_to_github(commit_msg: str | None = None, interactive: bool = False) -> 
         committed = True
 
     # 3) 원격 최신 커밋 pull --rebase --autostash
-    pull_res = _run_git(git, ["pull", "--rebase", "--autostash", "origin", "main"], interactive=interactive)
+    pull_res = _run_git(git, ["pull", "--rebase", "--autostash", "origin", "main"], interactive=interactive, stream=interactive)
     if pull_res.returncode != 0:
-        detail = (pull_res.stderr or pull_res.stdout).strip()
+        detail = ((pull_res.stderr or "") + (pull_res.stdout or "")).strip()
         if "could not read Username" in detail or "Authentication failed" in detail or "403" in detail or "terminal prompts disabled" in detail:
             return False, "GitHub 로그인 인증이 필요합니다. 1_깃허브_자동동기화_배포.bat 파일을 더블클릭해 1회 로그인해 주세요."
-        return False, f"git pull 실패: {detail}"
+        return False, f"git pull 실패: {detail}" if detail else "git pull 실패 (위 창 메시지를 확인해 주세요.)"
 
     # 4) push origin main
-    push_res = _run_git(git, ["push", "origin", "main"], interactive=interactive)
+    push_res = _run_git(git, ["push", "origin", "main"], interactive=interactive, stream=interactive)
     if push_res.returncode != 0:
-        detail = (push_res.stderr or push_res.stdout).strip()
+        detail = ((push_res.stderr or "") + (push_res.stdout or "")).strip()
         if "could not read Username" in detail or "Authentication failed" in detail or "403" in detail or "terminal prompts disabled" in detail:
             return False, "GitHub 로그인 인증이 필요합니다. 1_깃허브_자동동기화_배포.bat 파일을 더블클릭해 1회 로그인해 주세요."
-        return False, f"git push 실패: {detail}"
+        return False, f"git push 실패: {detail}" if detail else "git push 실패 (위 창 메시지를 확인해 주세요.)"
 
     state = "커밋 후 푸시 완료" if committed else "원격과 최신 상태 동기화 완료"
     return True, f"✅ GitHub(kwon5jun61-bot/smallact) {state} — 1~2분 내 smallact.kr에 자동 반영됩니다."
