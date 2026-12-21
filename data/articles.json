@@ -323,7 +323,13 @@
     "publisherCheckedAt": "2026-12-21 07:00",
     "imageWidth": 1280,
     "imageHeight": 693,
-    "audio": "assets/audio/kicn-20261221-006.mp3"
+    "audio": "assets/audio/kicn-20261221-006.mp3",
+    "extraVisuals": [
+      {
+        "src": "assets/visual_20261221/chart_20261221_policy_finance.png",
+        "caption": "[경인기독교신문 그래픽] 2027년 정책금융 260조 5,000억 원 공급 목표 구조 및 비수도권 43%·보증기관 배분 현황 (출처=금융위원회 제15차 정책금융지원협의회(2026-12-18)·한국은행·BIS / 기준일 2026-12-21)"
+      }
+    ]
   },
   {
     "id": "kicn-20261221-005",
