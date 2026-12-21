@@ -1,6 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
+set "PATH=C:\Program Files\Git\cmd;%PATH%"
 echo ================================================================
 echo   경인기독교신문 (smallact.kr) GitHub 자동 동기화 · 배포
 echo   저장소: https://github.com/kwon5jun61-bot/smallact (main)

@@ -1739,6 +1739,183 @@
       .page-layout > .ad-rail { display: block; min-width: 0; }
       .page-layout .ad-rail-inner { position: sticky; top: 70px; }
     }
+    /* 오늘의 인물 유튜브 영상 칸 (비용 0원 lite embed) */
+    .person-video-section {
+      width: 100%;
+      margin: 22px 0 18px;
+      padding: 20px 18px 18px;
+      background: #FFFFFF;
+      border: 2px solid var(--navy);
+      border-top: 5px solid var(--gold);
+      border-radius: 12px;
+      box-shadow: 0 5px 0 rgba(18, 45, 110, 0.12);
+    }
+    .pv-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #D6DFEE;
+    }
+    .pv-head h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .pv-head .pv-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .pv-featured {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .pv-lite {
+      position: relative;
+      display: block;
+      width: 100%;
+      max-width: 270px;
+      aspect-ratio: 9 / 16;
+      max-height: 480px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0F172A;
+      border: 1.5px solid #C9D8EE;
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+    }
+    .pv-lite img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pv-play-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.92);
+      border: 3px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .pv-play-btn::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 0;
+      margin-left: 5px;
+      border-style: solid;
+      border-width: 12px 0 12px 21px;
+      border-color: transparent transparent transparent #FFFFFF;
+    }
+    .pv-lite:hover .pv-play-btn { background: #B91C1C; transform: translate(-50%, -50%) scale(1.06); }
+    .pv-badge-brand {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(18, 45, 110, 0.86);
+      color: #FDE68A;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 4px;
+    }
+    .pv-lite iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .pv-title-lg {
+      margin: 2px 0 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.4;
+      max-width: 600px;
+    }
+    .pv-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px 10px;
+    }
+    .pv-article-link {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #EEF4FA;
+      border: 1px solid #C9D8EE;
+      color: var(--navy);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .pv-article-link:hover { background: #DCE7F7; }
+    .pv-prev-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed #D6DFEE;
+    }
+    .pv-card {
+      background: #F8FAFE;
+      border: 1px solid #D6DFEE;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .pv-card .pv-lite { max-width: 180px; }
+    .pv-card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.38;
+      margin: 2px 0 0;
+    }
+    .pv-playlist-wrap {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.83rem;
+    }
+    .pv-playlist-wrap a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dotted var(--navy);
+    }
+    .pv-playlist-wrap a:hover { color: #B91C1C; border-bottom-color: #B91C1C; }
+    @media (max-width: 720px) {
+      .pv-prev-grid { grid-template-columns: 1fr; }
+      .pv-card .pv-lite { max-width: 220px; }
+    }
   </style>
   <link rel="alternate" type="application/rss+xml" title="경인기독교신문 smallact RSS" href="https://smallact.kr/rss.xml" />
 <!-- SEO_HEAD_START -->
@@ -1840,6 +2017,8 @@
         </div>
       </aside>
     </section>
+
+    <section class="person-video-section" id="person-video-section" aria-label="오늘의 인물 영상" hidden></section>
 
     <div class="section-heading">
       <h3 id="feed-heading">최신 심층 기사 · 희망 리포트</h3>
@@ -3057,6 +3236,63 @@
       const note = noteEl ? noteEl.value.trim() : "";
       await handleProtectedPost("/api/note", { id, note }, "📝 주필 검수 메모가 저장되었습니다.");
     }
+
+    const FALLBACK_VIDEOS = [{"id": "y4Axk6hEvH4", "title": "김대건 안드레아 — 그가 그린 지도, 130년 뒤 발견되다", "date": "2026-12-20", "article": "article/kicn-20261220-001.html"}];
+    function escapePvHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, function(c) {
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+      });
+    }
+    function buildPvCardInner(v, isLarge) {
+      const vid = String(v.id || "").trim();
+      if (!/^[A-Za-z0-9_-]{11}$/.test(vid)) return "";
+      const title = escapePvHtml(v.title || "오늘의 인물");
+      const date = escapePvHtml(v.date || "");
+      const articleHref = escapePvHtml(v.article || "");
+      const thumb = `https://img.youtube.com/vi/${vid}/hqdefault.jpg`;
+      const btn = `<button type="button" class="pv-lite" data-ytid="${vid}" data-title="${title}" aria-label="${title} 영상 재생">`
+        + `<img src="${thumb}" alt="${title}" loading="lazy" />`
+        + `<span class="pv-play-btn" aria-hidden="true"></span>`
+        + `<span class="pv-badge-brand">경인기독교신문</span>`
+        + `</button>`;
+      const titleTag = isLarge ? `<h4 class="pv-title-lg">${title}</h4>` : `<div class="pv-card-title">${title}</div>`;
+      const artLink = articleHref ? `<a class="pv-article-link" href="${articleHref}">관련 기사 읽기 →</a>` : "";
+      return `${btn}${titleTag}<div class="pv-meta"><span>${date}</span><span>·</span><span>경인기독교신문</span></div>${artLink}`;
+    }
+    function renderPersonVideos(list) {
+      const sec = document.getElementById("person-video-section");
+      if (!sec) return;
+      const items = (Array.isArray(list) ? list : []).filter(v => v && /^[A-Za-z0-9_-]{11}$/.test(String(v.id || "").trim()));
+      if (!items.length) { sec.hidden = true; return; }
+      const latest = items[0];
+      const prev = items.slice(1, 4);
+      const prevHtml = prev.length
+        ? `<div class="pv-prev-grid">${prev.map(v => `<div class="pv-card">${buildPvCardInner(v, false)}</div>`).join("")}</div>`
+        : "";
+      sec.innerHTML = `<div class="pv-head"><h3>🎬 오늘의 인물</h3><span class="pv-sub">한국 교회를 세운 사람들 · 매일 1편 (눌러서 재생)</span></div>`
+        + `<div class="pv-featured">${buildPvCardInner(latest, true)}</div>`
+        + prevHtml
+        + `<div class="pv-playlist-wrap"><a href="https://www.youtube.com/@ojunkwon6925" target="_blank" rel="noopener">재생목록: 「한국 교회를 세운 사람들 — 매일 1편」 유튜브 채널 보기 →</a></div>`;
+      sec.hidden = false;
+      sec.querySelectorAll(".pv-lite").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          const id = btn.getAttribute("data-ytid");
+          const t = btn.getAttribute("data-title") || "영상 재생";
+          const ifr = document.createElement("iframe");
+          ifr.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+          ifr.title = t;
+          ifr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          ifr.allowFullscreen = true;
+          btn.innerHTML = "";
+          btn.appendChild(ifr);
+        }, { once: true });
+      });
+    }
+    renderPersonVideos(FALLBACK_VIDEOS);
+    fetch("data/videos.json?v=" + Date.now(), { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (Array.isArray(d)) renderPersonVideos(d); })
+      .catch(() => {});
 
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeApprovalDesk(); });
 

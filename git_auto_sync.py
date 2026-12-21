@@ -39,6 +39,10 @@ def find_git() -> str | None:
 
 def _run_git(git: str, args: list[str], interactive: bool = False, stream: bool = False) -> subprocess.CompletedProcess:
     env = os.environ.copy()
+    git_dir = str(Path(git).parent)
+    cur_path = env.get("PATH", "")
+    if git_dir.lower() not in cur_path.lower():
+        env["PATH"] = git_dir + os.pathsep + cur_path
     if interactive:
         env.pop("GIT_TERMINAL_PROMPT", None)
         env["GCM_INTERACTIVE"] = "always"
