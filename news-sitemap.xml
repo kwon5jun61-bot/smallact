@@ -2,13 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://smallact.kr/article/kicn-20261223-009.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T07:55:00+09:00</news:publication_date>
+      <news:title>‘병원 가지 않고 집에서’ 비대면진료 내일(24일) 본격 시행… 경인 1인가구 237만 시대 ‘디지털 돌봄 연대’ 시험대</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://smallact.kr/article/kicn-20261223-008.html</loc>
     <news:news>
       <news:publication>
         <news:name>경인기독교신문 smallact</news:name>
         <news:language>ko</news:language>
       </news:publication>
-      <news:publication_date>2026-12-23T06:40:00+09:00</news:publication_date>
+      <news:publication_date>2026-12-23T07:55:00+09:00</news:publication_date>
       <news:title>[사설] 성탄 전야를 앞둔 오늘, ‘화평’과 ‘과학적 양심’ 그리고 ‘세금의 공의’를 다시 묻는다</news:title>
     </news:news>
   </url>
@@ -19,7 +30,7 @@
         <news:name>경인기독교신문 smallact</news:name>
         <news:language>ko</news:language>
       </news:publication>
-      <news:publication_date>2026-12-23T06:40:00+09:00</news:publication_date>
+      <news:publication_date>2026-12-23T07:55:00+09:00</news:publication_date>
       <news:title>국회도서관, 《2026 세상의 변화를 읽는 50책》 발간… 문체부 ‘국립5·18민주항쟁역사관’ 신설·불법 스트리밍 차단</news:title>
     </news:news>
   </url>
@@ -30,7 +41,7 @@
         <news:name>경인기독교신문 smallact</news:name>
         <news:language>ko</news:language>
       </news:publication>
-      <news:publication_date>2026-12-23T06:40:00+09:00</news:publication_date>
+      <news:publication_date>2026-12-23T07:55:00+09:00</news:publication_date>
       <news:title>국세청, 7조 2천억대 고액·상습체납자 1만 1,640명·불성실 기부금단체 명단 공개… 정부 ‘3대 민생 프로젝트’·서민금융 재원 해법은</news:title>
     </news:news>
   </url>
@@ -41,7 +52,7 @@
         <news:name>경인기독교신문 smallact</news:name>
         <news:language>ko</news:language>
       </news:publication>
-      <news:publication_date>2026-12-23T06:40:00+09:00</news:publication_date>
+      <news:publication_date>2026-12-23T07:55:00+09:00</news:publication_date>
       <news:title>입양동포 모국방문 5개국어 자원봉사단 출범… 재외동포청 “65세 이상 국적회복자도 건보료 내국인과 동일 납부”</news:title>
     </news:news>
   </url>
@@ -52,7 +63,7 @@
         <news:name>경인기독교신문 smallact</news:name>
         <news:language>ko</news:language>
       </news:publication>
-      <news:publication_date>2026-12-23T06:40:00+09:00</news:publication_date>
+      <news:publication_date>2026-12-23T07:55:00+09:00</news:publication_date>
       <news:title>서울중앙지법, 오늘 전체판사회의 소집… 조희대 대법원장 탄핵심판 정국 속 ‘사법부 독립’ 논의</news:title>
     </news:news>
   </url>
@@ -63,7 +74,7 @@
         <news:name>경인기독교신문 smallact</news:name>
         <news:language>ko</news:language>
       </news:publication>
-      <news:publication_date>2026-12-23T06:40:00+09:00</news:publication_date>
+      <news:publication_date>2026-12-23T07:55:00+09:00</news:publication_date>
       <news:title>“정부 복합돔 인천 유치, 시민의 힘으로”… 인천시, 문학경기장 3만 9천 석 구상 앞세워 범시민 서명운동 돌입</news:title>
     </news:news>
   </url>
@@ -74,7 +85,7 @@
         <news:name>경인기독교신문 smallact</news:name>
         <news:language>ko</news:language>
       </news:publication>
-      <news:publication_date>2026-12-23T06:40:00+09:00</news:publication_date>
+      <news:publication_date>2026-12-23T07:55:00+09:00</news:publication_date>
       <news:title>경인 1인가구 237만·복지시설 1만 1,730곳… 성탄 앞둔 ‘제23회 인천장애인지도자대회’서 확인한 돌봄 연대 과제</news:title>
     </news:news>
   </url>
@@ -85,7 +96,7 @@
         <news:name>경인기독교신문 smallact</news:name>
         <news:language>ko</news:language>
       </news:publication>
-      <news:publication_date>2026-12-23T06:40:00+09:00</news:publication_date>
+      <news:publication_date>2026-12-23T07:55:00+09:00</news:publication_date>
       <news:title>레오 14세 교황, 바티칸 과학원·사회과학원 통합… “AI 시대 인류 지킬 ‘과학 원로원’ 출범”</news:title>
     </news:news>
   </url>
@@ -244,28 +255,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://smallact.kr/article/kicn-20261221-009.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T07:00:00+09:00</news:publication_date>
-      <news:title>[사설] ‘아날로그의 영성’과 ‘열린 구유’… 차가운 겨울, 가장 낮은 자리로 향하는 길</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261221-008.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T07:00:00+09:00</news:publication_date>
-      <news:title>‘6개월 대면 이력·초진 7일 제한’… 경인 복지시설 1만 1,730곳·1인 가구 237만 7,000가구 시대, 24일 비대면 진료가 마주한 문턱</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://smallact.kr/article/kicn-20261221-007.html</loc>
     <news:news>
       <news:publication>
@@ -274,72 +263,6 @@
       </news:publication>
       <news:publication_date>2026-12-21T14:04:00+09:00</news:publication_date>
       <news:title>평택 위험물 창고 붕괴 수색 종료·중대재해 수사 전환… 1차 부검 ‘복합적 영향 가능성’ 소견이 던진 산업안전 과제</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261221-006.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T07:00:00+09:00</news:publication_date>
-      <news:title>2027 정책금융 260조 5,000억 원 확정·비수도권 목표 43% 상향… 한은 이전 논란엔 BIS도 ‘독립성 원칙’ 강조</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261221-005.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T07:00:00+09:00</news:publication_date>
-      <news:title>조희대 대법원장 탄핵심판 21일 답변서 제출 기한·국회 9인 대리인단 맞불… 29일 첫 준비기일 앞두고 판사회의 확산</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261221-004.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T07:00:00+09:00</news:publication_date>
-      <news:title>1,092건 장부 훑어 17억 원 규모 의심 사례 52건 적발… 특별교부세 4억 원 확보한 인천, 검단 770m 길 열고 돌봄 99.8%로 잇다</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261221-003.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T07:00:00+09:00</news:publication_date>
-      <news:title>마러라고 ‘라이브러리 바’ 1시간의 행간… 한국 ‘핵잠·2028 전작권’ 제안에 미국 상무장관 배석해 ‘90억 달러 무역적자·방위비’ 맞불</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261221-002.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T07:00:00+09:00</news:publication_date>
-      <news:title>AI·성과주의 시대에 교계가 꺼낸 ‘아날로그의 영성·열린 구유’… 2026 성탄 메시지, 청년·노동자·고독한 이웃 향했다</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261221-001.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T07:00:00+09:00</news:publication_date>
-      <news:title>‘700여 명 사면’과 ‘최소 19명 참사’ 사이… 레오 14세 교황, 성탄 앞두고 ‘새로운 시작’ 외치다</news:title>
     </news:news>
   </url>
 </urlset>
