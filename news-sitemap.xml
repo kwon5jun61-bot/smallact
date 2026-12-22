@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://smallact.kr/article/kicn-20261222-012.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T10:55:00+09:00</news:publication_date>
+      <news:title>인천시립교향악단 ‘2027 새해음악회’ 1월 29일 예고… 베토벤 ‘운명’과 함께 여는 원도심 문화 나눔</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://smallact.kr/article/kicn-20261222-011.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T10:55:00+09:00</news:publication_date>
+      <news:title>10년 멈췄던 경원선 ‘백마고지~월정리’ 9.3km 복원 재개… 접경지역 평화경제특구와 교회의 역할</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://smallact.kr/article/kicn-20261222-010.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T10:55:00+09:00</news:publication_date>
+      <news:title>벤처 4만 2천·천억 기업 1,031개 시대, R&amp;D 2.2조 투입… 그러나 골목상권 체감은 ‘상생’ 숙제</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://smallact.kr/article/kicn-20261222-009.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T10:55:00+09:00</news:publication_date>
+      <news:title>한파 속 ‘신청주의 문턱’ 허문다… 경인 1인가구 237만 시대, 취약어르신 56만 6천 명 돌봄과 교회의 역할</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://smallact.kr/article/kicn-20261222-008.html</loc>
     <news:news>
       <news:publication>
