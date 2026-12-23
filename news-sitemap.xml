@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://smallact.kr/article/kicn-20261223-011.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T17:40:00+09:00</news:publication_date>
+      <news:title>첫 월급 소득세 90% 감면부터 월세 17% 공제까지… 국세청, ‘청년 연말정산 가이드’ 발간</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://smallact.kr/article/kicn-20261223-010.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T17:40:00+09:00</news:publication_date>
+      <news:title>127년 도심 갈라온 경인선, 땅 밑으로… 국가 종합계획 최종 반영</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://smallact.kr/article/kicn-20261223-009.html</loc>
     <news:news>
       <news:publication>
@@ -230,39 +252,6 @@
       </news:publication>
       <news:publication_date>2026-12-22T10:40:00+09:00</news:publication_date>
       <news:title>레오 14세 교황, 로마 교황청 성탄 인사서 ‘성·권력·양심 남용 직면’ 촉구… “일치와 인류 선 위해 헌신하라”</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261221-011.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T17:22:00+09:00</news:publication_date>
-      <news:title>해외 청년 1만 명 오는 2027 WYD 인천교구대회… 인천시·국정원·경찰·소방 안전 회의 가동</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261221-010.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T14:20:00+09:00</news:publication_date>
-      <news:title>법인 돈으로 산 외국 집 30채, 2조 8천억 원대 탈세 의혹… 국세청, 역외탈세 혐의자 46명 세무조사 착수</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://smallact.kr/article/kicn-20261221-007.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>경인기독교신문 smallact</news:name>
-        <news:language>ko</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T14:04:00+09:00</news:publication_date>
-      <news:title>평택 위험물 창고 붕괴 수색 종료·중대재해 수사 전환… 1차 부검 ‘복합적 영향 가능성’ 소견이 던진 산업안전 과제</news:title>
     </news:news>
   </url>
 </urlset>
