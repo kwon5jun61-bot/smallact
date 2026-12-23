@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://smallact.kr/article/kicn-20261224-001.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T06:00:00+09:00</news:publication_date>
+      <news:title>십 년을 기다린 교회, 첫 미사는 한 칸 방에서</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://smallact.kr/article/kicn-20261223-012.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T18:12:00+09:00</news:publication_date>
+      <news:title>기적을 믿기만 했을까요… 기록으로 맞선 김익두</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://smallact.kr/article/kicn-20261223-011.html</loc>
     <news:news>
       <news:publication>
