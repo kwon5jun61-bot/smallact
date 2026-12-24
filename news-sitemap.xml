@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://smallact.kr/article/kicn-20261224-012.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T14:42:00+09:00</news:publication_date>
+      <news:title>"신촌에서 의사당의 길"… 그 행간에 새겨진 시대적 소명과 공의의 저울</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://smallact.kr/article/kicn-20261224-011.html</loc>
     <news:news>
       <news:publication>
