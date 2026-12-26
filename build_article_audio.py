@@ -11,7 +11,7 @@ import re
 import sys
 import edge_tts
 
-WEB_DIR = pathlib.Path(r"D:\kicn_ai_newsroom\website_kicn_kr")
+WEB_DIR = pathlib.Path(__file__).resolve().parent
 ARTICLES_FILE = WEB_DIR / "data" / "articles.json"
 AUDIO_DIR = WEB_DIR / "assets" / "audio"
 VOICE = "ko-KR-SunHiNeural"

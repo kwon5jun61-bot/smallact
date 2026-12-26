@@ -460,7 +460,8 @@
     "ethicsNote": "[주필 기명 1면 머리기사 · 원문 게재] 권오준 바오로 발행인·주필이 직접 작성해 게시를 지시한 원고를 원문 그대로 게재함. 메인 사진은 실제 행진 현장을 촬영한 보도사진이 아닌 AI 재현 이미지(경인기독교신문 AI 편집국 제작)이며 캡션에 AI 재현임을 명시함. 보조 갤러리 사진은 낮에 촬영한 Wikimedia Commons 자료사진으로 캡션에 출처·라이선스를 표기함. 언론윤리헌장 9대 원칙 및 언론중재법 준수.",
     "approved_by": "권오준 바오로 발행인·주필 직접 집필·게시 지시 (2026-12-24)",
     "publisherNote": "권오준 바오로 발행인·주필 기명 1면 머리기사 — 편집국 AI기자 헬레나 정리·게시",
-    "publisherCheckedAt": "2026-12-24 14:42"
+    "publisherCheckedAt": "2026-12-24 14:42",
+    "audio": "assets/audio/kicn-20261224-012.mp3"
   },
   {
     "id": "kicn-20261224-002",
@@ -574,7 +575,8 @@
     "approved_by": "권오준 바오로 발행인·주필 즉시 게시 지시 (2026-12-24)",
     "publisherNote": "권오준 바오로 발행인·주필 통화 지시에 따라 편집국 AI기자 헬레나 게시",
     "publisherCheckedAt": "2026-12-24 09:11",
-    "video": "https://youtube.com/shorts/pbqjU88fRvk"
+    "video": "https://youtube.com/shorts/pbqjU88fRvk",
+    "audio": "assets/audio/kicn-20261224-011.mp3"
   },
   {
     "id": "kicn-20261224-003",
