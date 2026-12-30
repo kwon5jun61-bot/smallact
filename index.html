@@ -3380,7 +3380,7 @@
       const items = (Array.isArray(list) ? list : []).filter(v => v && /^[A-Za-z0-9_-]{11}$/.test(String(v.id || "").trim()));
       if (!items.length) { sec.hidden = true; return; }
       const latest = items[0];
-      const prev = items.slice(1, 4);
+      const prev = items.slice(1, 10);
       const prevHtml = prev.length
         ? `<div class="pv-prev-grid">${prev.map(v => `<div class="pv-card">${buildPvCardInner(v, false)}</div>`).join("")}</div>`
         : "";
