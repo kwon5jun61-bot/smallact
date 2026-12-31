@@ -3915,7 +3915,7 @@
     }
   </style>
 
-  <div class="yc-backdrop" id="yearend-card-modal" role="dialog" aria-modal="true" aria-labelledby="yc-dialog-title" onclick="if(event.target===this) closeYearendCard();">
+  <div class="yc-backdrop" id="yearend-card-modal" role="dialog" aria-modal="true" aria-labelledby="yc-dialog-title">
     <div class="yc-snow" id="yc-snow" aria-hidden="true"></div>
     <div class="yc-dialog">
       <button type="button" class="yc-close-x" onclick="closeYearendCard()" aria-label="송년 연하장 닫기">×</button>
@@ -3934,7 +3934,7 @@
             <input type="range" class="yc-vol" id="yc-vol" min="0" max="1" step="0.05" value="0.6" aria-label="배경음악 음량" oninput="setYearendVol(this.value)" />
           </div>
         </div>
-        <audio id="yearend-bgm" src="assets/audio/auld_lang_syne_2026.mp3" loop playsinline preload="auto"></audio>
+        <audio id="yearend-bgm" src="assets/audio/auld_lang_syne_2026.mp3?v=2" loop playsinline preload="auto"></audio>
 
         <div class="yc-letter">
           <p><strong>존경하는 독자 여러분, 성도님, 그리고 지역사회 이웃 여러분께</strong></p>
@@ -3960,7 +3960,7 @@
 
   <script>
     (function() {
-      var HIDE_KEY = 'kicn_yearend_2026_hide_until';
+      var HIDE_KEY = 'kicn_yearend_2026_hide_until_v3';
       var modal = document.getElementById('yearend-card-modal');
       var bgm = document.getElementById('yearend-bgm');
       var playBtn = document.getElementById('yc-play-btn');
@@ -3971,6 +3971,7 @@
       var snow = document.getElementById('yc-snow');
       if (!modal || !bgm) return;
       var autoplayBlocked = false;
+      var unlockInFlight = false;
       bgm.muted = false;
       bgm.volume = 0.65;
 
@@ -4013,22 +4014,42 @@
       }
       function unlockOnFirstGesture(e) {
         if (!modal.classList.contains('is-open') || !bgm.paused) { detachUnlock(); return; }
+        if (unlockInFlight) return;
         if (e.type === 'keydown' && e.key === 'Escape') return;
         if (e.target && e.target.closest && e.target.closest('.yc-close-x, .yc-btn-close, .yc-hide-label, #yc-copy-btn, #yc-vol, #yc-play-btn, #yc-audio-overlay')) return;
+        unlockInFlight = true;
         bgm.muted = false;
         bgm.volume = Number(document.getElementById('yc-vol').value || 0.65);
-        bgm.play().then(function() { detachUnlock(); syncPlayUi(); }).catch(function() { syncPlayUi(); });
+        if (bgm.readyState === 0) {
+          try { bgm.load(); } catch (err) {}
+        }
+        bgm.play().then(function() {
+          unlockInFlight = false;
+          autoplayBlocked = false;
+          detachUnlock();
+          syncPlayUi();
+        }).catch(function() {
+          unlockInFlight = false;
+          autoplayBlocked = true;
+          syncPlayUi();
+        });
       }
       function tryStartBgm() {
         bgm.muted = false;
+        bgm.volume = Number(document.getElementById('yc-vol').value || 0.65);
+        if (bgm.readyState === 0) {
+          try { bgm.load(); } catch (err) {}
+        }
         var p = bgm.play();
         if (p && typeof p.then === 'function') {
           p.then(function() {
             autoplayBlocked = false;
+            unlockInFlight = false;
             detachUnlock();
             syncPlayUi();
           }).catch(function() {
             autoplayBlocked = true;
+            unlockInFlight = false;
             syncPlayUi();
             detachUnlock();
             document.addEventListener('pointerdown', unlockOnFirstGesture, true);
