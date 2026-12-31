@@ -3932,7 +3932,7 @@
             <input type="range" class="yc-vol" id="yc-vol" min="0" max="1" step="0.05" value="0.6" aria-label="배경음악 음량" oninput="setYearendVol(this.value)" />
           </div>
         </div>
-        <audio id="yearend-bgm" src="assets/audio/auld_lang_syne_2026.mp3" loop preload="auto"></audio>
+        <audio id="yearend-bgm" src="assets/audio/auld_lang_syne_2026.mp3" loop playsinline preload="auto"></audio>
 
         <div class="yc-letter">
           <p><strong>존경하는 독자 여러분, 성도님, 그리고 지역사회 이웃 여러분께</strong></p>
@@ -4005,7 +4005,8 @@
         }
       }
       function detachUnlock() {
-        modal.removeEventListener('pointerdown', unlockOnFirstGesture, true);
+        document.removeEventListener('pointerdown', unlockOnFirstGesture, true);
+        document.removeEventListener('click', unlockOnFirstGesture, true);
         document.removeEventListener('keydown', unlockOnFirstGesture, true);
       }
       function unlockOnFirstGesture(e) {
@@ -4028,7 +4029,8 @@
             autoplayBlocked = true;
             syncPlayUi();
             detachUnlock();
-            modal.addEventListener('pointerdown', unlockOnFirstGesture, true);
+            document.addEventListener('pointerdown', unlockOnFirstGesture, true);
+            document.addEventListener('click', unlockOnFirstGesture, true);
             document.addEventListener('keydown', unlockOnFirstGesture, true);
           });
         } else {
@@ -4037,6 +4039,11 @@
       }
       bgm.addEventListener('play', syncPlayUi);
       bgm.addEventListener('pause', syncPlayUi);
+      bgm.addEventListener('canplay', function() {
+        if (modal.classList.contains('is-open') && bgm.paused && !autoplayBlocked) {
+          tryStartBgm();
+        }
+      }, { once: true });
 
       window.setYearendVol = function(v) { bgm.volume = Number(v); };
 
@@ -4109,7 +4116,8 @@
         if (until > Date.now()) hidden = true;
       } catch (e) {}
       if (forceOpen || !hidden) {
-        setTimeout(function() { window.openYearendCard(false); }, 350);
+        bgm.autoplay = true;
+        window.openYearendCard(false);
       }
     })();
   </script>
