@@ -2181,7 +2181,7 @@
       <a href="#top" class="sticky-brand" onclick="filterSection('전체'); window.scrollTo({top:0,behavior:'smooth'}); return false;"><img src="assets/ci/kicn_ci_symbol.png?v=3" alt="경인기독교신문" /><span>경인기독교신문</span><em>smallact</em></a>
       <div class="nav-tabs-wrap" id="nav-tabs"></div>
       <a href="#bottom-toc-section" class="nav-btn nav-toc-jump" style="text-decoration:none;">📑 목차</a>
-      <button type="button" class="nav-btn yearend-reopen-btn" onclick="openYearendCard(true)">🎊 송년 연하장</button>
+      <button type="button" class="nav-btn yearend-reopen-btn" id="yc-nav-btn" onclick="openYearendCard(true)">🎊 송년 연하장</button>
     </div>
   </nav>
 
@@ -3921,13 +3921,35 @@
       .yc-bgm-info { font-size: 0.82rem; }
       .yc-vol { width: 58px; }
     }
+    .yc-backdrop.is-newyear {
+      background: rgba(18, 12, 24, 0.74);
+    }
+    .yc-backdrop.is-newyear .yc-flake {
+      background: rgba(255, 232, 160, 0.85);
+      box-shadow: 0 0 10px rgba(248, 200, 92, 0.85);
+    }
+    .yc-backdrop.is-newyear .yc-dialog {
+      background: linear-gradient(180deg, #FFFDF4 0%, #FDF2DA 100%);
+      border-color: #D4A12A;
+      box-shadow:
+        0 0 0 5px rgba(212, 161, 42, 0.22),
+        0 26px 80px rgba(0, 0, 0, 0.58);
+    }
+    .yc-backdrop.is-newyear .yc-bgm-bar {
+      background: linear-gradient(90deg, #1B2B4B, #4A3516);
+      border-color: #DFB54B;
+    }
+    .yc-backdrop.is-newyear .yc-letter {
+      border-left-color: #D4A12A;
+      background: rgba(255, 253, 246, 0.88);
+    }
   </style>
 
   <div class="yc-backdrop" id="yearend-card-modal" role="dialog" aria-modal="true" aria-labelledby="yc-dialog-title">
     <div class="yc-snow" id="yc-snow" aria-hidden="true"></div>
     <div class="yc-dialog">
-      <button type="button" class="yc-close-x" onclick="closeYearendCard()" aria-label="송년 연하장 닫기">×</button>
-      <div class="yc-hero-wrap" onclick="toggleYearendBgm(true)" title="누르시면 올드 랭 사인 배경음악이 재생됩니다">
+      <button type="button" class="yc-close-x" id="yc-close-x" onclick="closeYearendCard()" aria-label="송년 연하장 닫기">×</button>
+      <div class="yc-hero-wrap" id="yc-hero-wrap" onclick="toggleYearendBgm(true)" title="누르시면 배경음악이 재생됩니다">
         <img id="yc-dialog-title" src="assets/visual_20261231/yearend_card_2026.jpg?v=2" alt="2026 송구영신 경인기독교신문 송년 연하장 — 한 해의 은혜에 감사드리며 평안과 소망의 2027 새해를 엽니다" />
         <button type="button" class="yc-audio-overlay" id="yc-audio-overlay" onclick="event.stopPropagation(); toggleYearendBgm(true);">🎵 화면을 눌러 ‘올드 랭 사인’ 배경음악 듣기 ▶</button>
       </div>
@@ -3935,7 +3957,7 @@
         <div class="yc-bgm-bar">
           <div class="yc-bgm-info">
             <span class="yc-eq" id="yc-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span>♪ 배경음악: 올드 랭 사인 (Auld Lang Syne · 송년 작별곡)</span>
+            <span id="yc-bgm-title">♪ 배경음악: 올드 랭 사인 (Auld Lang Syne · 송년 작별곡)</span>
           </div>
           <div class="yc-bgm-controls">
             <button type="button" class="yc-play-btn" id="yc-play-btn" onclick="toggleYearendBgm()">🎵 배경음악 켜기</button>
@@ -3944,7 +3966,7 @@
         </div>
         <audio id="yearend-bgm" src="assets/audio/auld_lang_syne_2026.mp3?v=2" loop playsinline preload="auto"></audio>
 
-        <div class="yc-letter">
+        <div class="yc-letter" id="yc-letter">
           <p><strong>존경하는 독자 여러분, 성도님, 그리고 지역사회 이웃 여러분께</strong></p>
           <p>다사다난했던 2026년 한 해 동안 경인기독교신문(smallact.kr)을 아끼고 사랑해 주신 모든 분들께 깊은 감사의 인사를 올립니다.</p>
           <p>올 한 해의 기쁨과 수고, 그리고 눈물의 시간까지 주님의 평안 속에 내려놓으시고, 다가오는 2027년 새해에는 가정과 교회, 일터마다 진실한 소망과 따뜻한 은혜가 가득하시기를 두 손 모아 기도드립니다.</p>
@@ -3968,9 +3990,63 @@
 
   <script>
     (function() {
-      var HIDE_KEY = 'kicn_yearend_2026_hide_until_v3';
+      var NEWYEAR_AT = Date.parse('2027-01-01T00:00:00+09:00');
+      var CARD_CONFIG = {
+        '2026': {
+          hideKey: 'kicn_yearend_2026_hide_until_v3',
+          isNewYear: false,
+          navLabel: '🎊 송년 연하장',
+          closeAria: '송년 연하장 닫기',
+          heroSrc: 'assets/visual_20261231/yearend_card_2026.jpg?v=2',
+          heroAlt: '2026 송구영신 경인기독교신문 송년 연하장 — 한 해의 은혜에 감사드리며 평안과 소망의 2027 새해를 엽니다',
+          heroTitle: '누르시면 올드 랭 사인 배경음악이 재생됩니다',
+          audioSrc: 'assets/audio/auld_lang_syne_2026.mp3?v=2',
+          bgmTitle: '♪ 배경음악: 올드 랭 사인 (Auld Lang Syne · 송년 작별곡)',
+          playOff: '🎵 올드 랭 사인 켜기',
+          overlayText: '🎵 화면을 눌러 ‘올드 랭 사인’ 배경음악 듣기 ▶',
+          playingHint: '♪ 은은한 피아노·현악 편곡 ‘올드 랭 사인(Auld Lang Syne)’이 재생 중입니다.',
+          blockedHint: '※ 브라우저 정책으로 첫 소리가 대기 중입니다. 연하장 사진이나 금빛 버튼을 한 번만 누르시면 바로 재생됩니다.',
+          idleHint: '※ 브라우저 자동재생 제한 시 연하장 사진이나 위 [배경음악 켜기] 버튼을 누르시면 은은한 피아노·현악 선율이 흘러나옵니다.',
+          copyLabel: '🔗 연하장 링크 복사',
+          shareUrl: 'https://smallact.kr/?card=2026',
+          letterHtml: '<p><strong>존경하는 독자 여러분, 성도님, 그리고 지역사회 이웃 여러분께</strong></p>'
+            + '<p>다사다난했던 2026년 한 해 동안 경인기독교신문(smallact.kr)을 아끼고 사랑해 주신 모든 분들께 깊은 감사의 인사를 올립니다.</p>'
+            + '<p>올 한 해의 기쁨과 수고, 그리고 눈물의 시간까지 주님의 평안 속에 내려놓으시고, 다가오는 2027년 새해에는 가정과 교회, 일터마다 진실한 소망과 따뜻한 은혜가 가득하시기를 두 손 모아 기도드립니다.</p>'
+            + '<div class="yc-sign-row"><div class="yc-sign">경인기독교신문 발행인 유경자 · 편집인·주필 권오준 바오로 · 임직원 일동</div><span class="yc-seal" aria-hidden="true">謹賀<br/>新年</span></div>'
+        },
+        '2027': {
+          hideKey: 'kicn_newyear_2027_hide_until_v1',
+          isNewYear: true,
+          navLabel: '🌅 2027 신년카드',
+          closeAria: '2027 신년카드 닫기',
+          heroSrc: 'assets/visual_20270101/newyear_card_2027.jpg?v=1',
+          heroAlt: '2027 정미년 경인기독교신문 신년카드 — 희망찬 2027년 새해가 밝았습니다, 주님의 평안과 환희가 가정마다 가득하시기를',
+          heroTitle: '누르시면 베토벤 환희의 송가 배경음악이 재생됩니다',
+          audioSrc: 'assets/audio/ode_to_joy_2027.mp3?v=1',
+          bgmTitle: '♪ 배경음악: 베토벤 교향곡 제9번 ‘환희의 송가’ (Ode to Joy)',
+          playOff: '🎵 환희의 송가 켜기',
+          overlayText: '🎵 화면을 눌러 ‘환희의 송가’ 배경음악 듣기 ▶',
+          playingHint: '♪ 장엄한 피아노·오케스트라 편곡 베토벤 ‘환희의 송가(Ode to Joy)’가 재생 중입니다.',
+          blockedHint: '※ 브라우저 정책으로 첫 소리가 대기 중입니다. 신년카드 사진이나 금빛 버튼을 한 번만 누르시면 바로 재생됩니다.',
+          idleHint: '※ 브라우저 자동재생 제한 시 신년카드 사진이나 위 [환희의 송가 켜기] 버튼을 누르시면 장엄한 선율이 흘러나옵니다.',
+          copyLabel: '🔗 신년카드 링크 복사',
+          shareUrl: 'https://smallact.kr/?card=2027',
+          letterHtml: '<p><strong>새해 복 많이 받으십시오. 존경하는 독자 여러분, 성도님, 그리고 지역사회 이웃 여러분께</strong></p>'
+            + '<p>2027년 丁未年 새 아침이 밝았습니다. 떠오르는 첫 태양처럼 주님의 빛과 환희가 여러분의 가정과 교회, 그리고 일터 위에 환하게 비추기를 축복합니다.</p>'
+            + '<p>올 한 해도 경인기독교신문(smallact.kr)은 솔로몬의 지혜로 본질을 보고, 진실과 공의를 전하며, 작은 사랑의 실천이 세상을 따뜻하게 밝히는 희망의 등불이 되겠습니다.</p>'
+            + '<div class="yc-sign-row"><div class="yc-sign">경인기독교신문 발행인 유경자 · 편집인·주필 권오준 바오로 · 임직원 일동</div><span class="yc-seal" aria-hidden="true">謹賀<br/>新年</span></div>'
+        }
+      };
+
       var modal = document.getElementById('yearend-card-modal');
       var bgm = document.getElementById('yearend-bgm');
+      var heroImg = document.getElementById('yc-dialog-title');
+      var heroWrap = document.getElementById('yc-hero-wrap');
+      var bgmTitle = document.getElementById('yc-bgm-title');
+      var letterEl = document.getElementById('yc-letter');
+      var closeX = document.getElementById('yc-close-x');
+      var navBtn = document.getElementById('yc-nav-btn');
+      var copyBtn = document.getElementById('yc-copy-btn');
       var playBtn = document.getElementById('yc-play-btn');
       var overlayBtn = document.getElementById('yc-audio-overlay');
       var eq = document.getElementById('yc-eq');
@@ -3978,12 +4054,45 @@
       var hideChk = document.getElementById('yc-hide-today');
       var snow = document.getElementById('yc-snow');
       if (!modal || !bgm) return;
+
+      var params = new URLSearchParams(location.search);
+      var forcedCard = params.get('card');
+      var currentMode = '2026';
+      var HIDE_KEY = CARD_CONFIG['2026'].hideKey;
       var autoplayBlocked = false;
       var unlockInFlight = false;
       bgm.muted = false;
       bgm.volume = 0.65;
 
-      // Build delicate falling winter snow/star particles once
+      function resolveCardMode() {
+        if (forcedCard === '2027') return '2027';
+        if (forcedCard === '2026') return '2026';
+        return Date.now() >= NEWYEAR_AT ? '2027' : '2026';
+      }
+
+      function applyCardMode(mode) {
+        currentMode = CARD_CONFIG[mode] ? mode : '2026';
+        var cfg = CARD_CONFIG[currentMode];
+        HIDE_KEY = cfg.hideKey;
+        modal.classList.toggle('is-newyear', cfg.isNewYear);
+        if (navBtn) navBtn.textContent = cfg.navLabel;
+        if (closeX) closeX.setAttribute('aria-label', cfg.closeAria);
+        if (heroWrap) heroWrap.title = cfg.heroTitle;
+        if (heroImg) { heroImg.src = cfg.heroSrc; heroImg.alt = cfg.heroAlt; }
+        if (bgmTitle) bgmTitle.textContent = cfg.bgmTitle;
+        if (overlayBtn) overlayBtn.textContent = cfg.overlayText;
+        if (letterEl) letterEl.innerHTML = cfg.letterHtml;
+        if (copyBtn) copyBtn.textContent = cfg.copyLabel;
+        if (bgm.getAttribute('src') !== cfg.audioSrc) {
+          bgm.pause();
+          bgm.setAttribute('src', cfg.audioSrc);
+          bgm.currentTime = 0;
+          try { bgm.load(); } catch (err) {}
+        }
+        syncPlayUi();
+      }
+
+      // Build delicate falling snow/golden-star particles once
       for (var i = 0; i < 24; i++) {
         var f = document.createElement('span');
         f.className = 'yc-flake';
@@ -3997,22 +4106,19 @@
       }
 
       function syncPlayUi() {
+        var cfg = CARD_CONFIG[currentMode];
         var playing = !bgm.paused;
         if (playing) autoplayBlocked = false;
         if (eq) eq.classList.toggle('playing', playing);
         if (playBtn) {
-          playBtn.textContent = playing ? '⏸ 배경음악 끄기' : '🎵 올드 랭 사인 켜기';
+          playBtn.textContent = playing ? '⏸ 배경음악 끄기' : cfg.playOff;
           playBtn.classList.toggle('is-pulse', !playing && autoplayBlocked);
         }
         if (overlayBtn) {
           overlayBtn.classList.toggle('is-visible', !playing && autoplayBlocked);
         }
         if (hint) {
-          hint.textContent = playing
-            ? '♪ 은은한 피아노·현악 편곡 ‘올드 랭 사인(Auld Lang Syne)’이 재생 중입니다.'
-            : (autoplayBlocked
-                ? '※ 브라우저 정책으로 첫 소리가 대기 중입니다. 연하장 사진이나 금빛 버튼을 한 번만 누르시면 바로 재생됩니다.'
-                : '※ 브라우저 자동재생 제한 시 연하장 사진이나 위 [배경음악 켜기] 버튼을 누르시면 은은한 피아노·현악 선율이 흘러나옵니다.');
+          hint.textContent = playing ? cfg.playingHint : (autoplayBlocked ? cfg.blockedHint : cfg.idleHint);
         }
       }
       function detachUnlock() {
@@ -4091,6 +4197,7 @@
       };
 
       window.openYearendCard = function(manual) {
+        applyCardMode(resolveCardMode());
         modal.classList.add('is-open');
         document.body.style.overflow = 'hidden';
         if (manual || bgm.paused) {
@@ -4116,14 +4223,15 @@
       };
 
       window.copyYearendLink = function() {
-        var url = 'https://smallact.kr/?card=2026';
+        var cfg = CARD_CONFIG[currentMode];
+        var url = cfg.shareUrl;
         var btn = document.getElementById('yc-copy-btn');
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(function() {
-            if (btn) { btn.textContent = '✅ 링크 복사 완료!'; setTimeout(function(){ btn.textContent = '🔗 연하장 링크 복사'; }, 2200); }
-          }).catch(function() { prompt('아래 연하장 주소를 복사해 주세요:', url); });
+            if (btn) { btn.textContent = '✅ 링크 복사 완료!'; setTimeout(function(){ btn.textContent = cfg.copyLabel; }, 2200); }
+          }).catch(function() { prompt('아래 카드 주소를 복사해 주세요:', url); });
         } else {
-          prompt('아래 연하장 주소를 복사해 주세요:', url);
+          prompt('아래 카드 주소를 복사해 주세요:', url);
         }
       };
 
@@ -4138,9 +4246,10 @@
         }
       });
 
-      // Auto-open on page load unless hidden for today (always open with ?card=2026)
-      var params = new URLSearchParams(location.search);
-      var forceOpen = params.get('card') === '2026';
+      // Initial mode & auto-open
+      var initialMode = resolveCardMode();
+      applyCardMode(initialMode);
+      var forceOpen = (forcedCard === '2026' || forcedCard === '2027');
       var hidden = false;
       try {
         var until = Number(localStorage.getItem(HIDE_KEY) || 0);
@@ -4149,6 +4258,19 @@
       if (forceOpen || !hidden) {
         bgm.autoplay = true;
         window.openYearendCard(false);
+      }
+
+      // Live midnight KST transition: if a visitor keeps the page open past 00:00, switch automatically to 2027 New Year card + Ode to Joy!
+      if (!forcedCard && Date.now() < NEWYEAR_AT) {
+        var waitMs = NEWYEAR_AT - Date.now();
+        if (waitMs > 0 && waitMs < 2147483000) {
+          setTimeout(function() {
+            autoplayBlocked = false;
+            if (hideChk) hideChk.checked = false;
+            applyCardMode('2027');
+            window.openYearendCard(false);
+          }, waitMs + 250);
+        }
       }
     })();
   </script>
