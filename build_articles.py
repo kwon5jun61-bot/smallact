@@ -44,11 +44,46 @@ def load_ads_config() -> dict:
 
 
 def render_ad_slot(slot, slot_name: str) -> str:
-    """광고 슬롯 1개를 HTML 로 그린다. 슬롯이 없거나 enabled=false 면 빈 문자열."""
+    """광고 슬롯 1개(또는 리스트로 쌓인 복수 슬롯)를 HTML 로 그린다. 없거나 enabled=false 면 빈 문자열."""
+    if isinstance(slot, list):
+        parts = [render_ad_slot(item, slot_name) for item in slot]
+        return "".join(p for p in parts if p)
     if not isinstance(slot, dict) or not slot.get("enabled", True):
         return ""
     esc = html.escape
     kind = slot.get("type") or "placeholder"
+    if kind == "image_banner":
+        variant = str(slot.get("variant") or "stabar")
+        ad_name = str(slot.get("ad") or slot.get("title") or "광고")
+        link_url = str(slot.get("url") or "").strip()
+        img_url = str(slot.get("image") or "").strip()
+        alt_txt = str(slot.get("alt") or f"{ad_name} 광고 배너")
+        out = [
+            f'<div class="ad-slot ad-slot--{esc(variant, quote=True)} ad-slot--img" data-ad-slot="{esc(slot_name, quote=True)}" '
+            f'role="complementary" aria-label="{esc(ad_name, quote=True)} 광고">'
+        ]
+        out.append(f'<span class="ad-chip">{esc(str(slot.get("label") or "광고"))}</span>')
+        if img_url:
+            img_tag = f'<img class="ad-img-banner" src="{esc(img_url, quote=True)}" alt="{esc(alt_txt, quote=True)}" loading="lazy" />'
+            if link_url:
+                out.append(f'<a class="ad-img-link" href="{esc(link_url, quote=True)}" aria-label="{esc(ad_name, quote=True)} 제품·상담 안내 페이지 열기">{img_tag}</a>')
+            else:
+                out.append(img_tag)
+        if slot.get("phone"):
+            cta = str(slot.get("cta") or "상담")
+            call_inner = (
+                f'<span class="ad-call-label">{esc(cta)}</span> '
+                f'<span class="ad-call-num">{esc(str(slot["phone"]))}</span>'
+            )
+            tel = str(slot.get("tel") or "")
+            if tel:
+                out.append(f'<a class="ad-call" href="{esc(tel, quote=True)}">{call_inner}</a>')
+            else:
+                out.append(f'<div class="ad-call">{call_inner}</div>')
+        if slot.get("note"):
+            out.append(f'<p class="ad-note">{esc(str(slot["note"]))}</p>')
+        out.append("</div>")
+        return "".join(out)
     if kind == "banner":
         variant = str(slot.get("variant") or "ubi")
         ad_name = str(slot.get("ad") or slot.get("title") or "광고")

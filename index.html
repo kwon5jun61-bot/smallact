@@ -1609,6 +1609,42 @@
       border-color: #C3DECF;
       border-left: 5px solid #1F6B4F;
     }
+    .ad-slot--stabar {
+      background: #F1F6FB;
+      border-color: #B8D4EA;
+      border-left: 5px solid #0E76BC;
+    }
+    .ad-slot--img { padding: 10px 10px 12px; }
+    .ad-img-link { display: block; margin-top: 7px; border-radius: 8px; overflow: hidden; }
+    .ad-img-banner { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .ad-slot--stabar .ad-chip { border-color: #B8D4EA; color: #0A528A; }
+    .ad-slot--stabar .ad-call { background: #0E76BC; }
+    .ad-slot--stabar .ad-call:hover { background: #0A5B92; }
+    .ad-rail-inner .ad-slot + .ad-slot { margin-top: 14px; }
+    .stabar-side-ad {
+      border-top: 4px solid #0E76BC;
+      background: #F3F8FC;
+      padding: 14px !important;
+    }
+    .stabar-side-ad img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid #C8DCEC;
+      margin: 8px 0 10px;
+    }
+    .stabar-side-ad .stabar-actions {
+      display: grid;
+      gap: 6px;
+    }
+    .stabar-side-ad .stabar-note {
+      margin: 8px 0 0;
+      font-size: 0.74rem;
+      color: #526071;
+      text-align: center;
+      line-height: 1.4;
+    }
     .ad-slot--placeholder {
       background: #F8FAFC;
       border-style: dashed;
@@ -2103,6 +2139,23 @@
           <button class="cta-btn cta-navy" style="width:100%;border:none;cursor:pointer;margin-bottom:8px;" onclick="openApprovalDesk()">✒️ 주필 승인 데스크 열기</button>
           <button class="cta-btn" style="width:100%;border:1px solid var(--hope);background:var(--hope-soft);color:var(--hope);cursor:pointer;" onclick="showTodayArticles()">📅 금일 올라간 기사만 보기</button>
         </div>
+
+        <div class="side-box stabar-side-ad" role="complementary" aria-label="아트라스트레이딩 ATC 광고">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span class="ad-chip" style="border-color:#B8D4EA;color:#0A528A;">광고</span>
+            <span style="font-size:0.76rem;font-weight:700;color:#0E76BC;">아트라스트레이딩 (ATC)</span>
+          </div>
+          <a href="/ad/stabar.html" aria-label="아트라스트레이딩 ATC 제품 및 상담 안내 페이지 열기">
+            <img src="assets/ad/stabar/02_stabar_sidebar_300x600.png" alt="아트라스트레이딩 ATC — 강화 스테빌라이져바·헬퍼스프링·우레탄 스프링 전문 광고" loading="lazy" />
+          </a>
+          <div class="stabar-actions">
+            <a class="cta-btn" style="background:#0E76BC;color:#fff;padding:9px 10px;font-size:0.86rem;" href="tel:+82328110253">📞 직영 상담 032-811-0253</a>
+            <a class="cta-btn" style="background:#FFFFFF;color:#0A528A;border:1px solid #0E76BC;padding:8px 10px;font-size:0.84rem;" href="/ad/stabar.html">제품·기업 안내 보기 →</a>
+            <a class="cta-btn" style="background:#0B1628;color:#FFFFFF;padding:8px 10px;font-size:0.82rem;" href="http://www.stabar.co.kr/" target="_blank" rel="noopener noreferrer">공식몰 stabar.co.kr ↗</a>
+          </div>
+          <p class="stabar-note">인천 남동구 제조·직영 · 기사형 광고가 아닌 공식 광고 배너입니다</p>
+        </div>
+
         <div class="side-box" style="border-top:3px solid #FEE500;">
           <h4>💬 카카오톡으로 매일 아침 받아보기</h4>
           <p>자극적인 가짜뉴스 없이, 경인기독교신문이 팩트체크한 핵심 뉴스와 따뜻한 희망 칼럼을 전해드립니다.</p>
@@ -2331,6 +2384,8 @@
     </div>
     <a class="partner-media-link" href="https://www.youtongnews.com" target="_blank" rel="noopener noreferrer">한국유통신문 바로가기 ↗</a>
   </section>
+
+
 
 
 

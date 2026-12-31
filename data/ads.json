@@ -22,31 +22,55 @@
       "contact": "권오준 실장",
       "note": "대한법률구조공단 소장 출신 · 유비법률사무소 광고 · 상담이 결과를 보장하지는 않습니다"
     },
-    "right": {
-      "_자리": "기사 본문 오른쪽 기둥 — 화면 폭 1200px 이상에서만 보임 (스크롤에 따라 sticky)",
-      "enabled": true,
-      "type": "banner",
-      "variant": "ktk",
-      "ad": "김택근 변호사 사무소",
-      "label": "광고",
-      "eyebrow": "김택근 변호사 사무소 · 서울 서초",
-      "badge": "경인기독교신문 고문 변호사",
-      "url": "/ad/kimtaekgeun-law.html",
-      "title": "가사·형사, 혼자 감당하지 않으셔도 됩니다",
-      "sub": "가사법 중심 · 말하기 어려운 사건일수록 먼저 마음을 듣겠습니다",
-      "cta": "1차 상담",
-      "phone": "010-5351-6664",
-      "tel": "tel:+821053516664",
-      "contact": "권오준 실장",
-      "note": "김택근 변호사 사무소 광고 · 상담이 결과를 보장하지는 않습니다"
-    },
+    "right": [
+      {
+        "_자리": "기사 본문 오른쪽 기둥 — 화면 폭 1200px 이상에서만 보임 (스크롤에 따라 sticky)",
+        "enabled": true,
+        "type": "banner",
+        "variant": "ktk",
+        "ad": "김택근 변호사 사무소",
+        "label": "광고",
+        "eyebrow": "김택근 변호사 사무소 · 서울 서초",
+        "badge": "경인기독교신문 고문 변호사",
+        "url": "/ad/kimtaekgeun-law.html",
+        "title": "가사·형사, 혼자 감당하지 않으셔도 됩니다",
+        "sub": "가사법 중심 · 말하기 어려운 사건일수록 먼저 마음을 듣겠습니다",
+        "cta": "1차 상담",
+        "phone": "010-5351-6664",
+        "tel": "tel:+821053516664",
+        "contact": "권오준 실장",
+        "note": "김택근 변호사 사무소 광고 · 상담이 결과를 보장하지는 않습니다"
+      },
+      {
+        "_자리": "오른쪽 기둥 하단 이미지 배너 — 아트라스트레이딩(ATC)",
+        "enabled": true,
+        "type": "image_banner",
+        "variant": "stabar",
+        "ad": "아트라스트레이딩 (ATC)",
+        "label": "광고",
+        "url": "/ad/stabar.html",
+        "image": "/assets/ad/stabar/02_stabar_sidebar_300x600.png",
+        "alt": "아트라스트레이딩 ATC — 스테빌라이져바·헬퍼스프링·우레탄 스프링 전문 광고 배너",
+        "cta": "직영 상담",
+        "phone": "032-811-0253",
+        "tel": "tel:+82328110253",
+        "note": "아트라스트레이딩(ATC) 광고 · www.stabar.co.kr"
+      }
+    ],
     "bottom": {
-      "_자리": "좁은 화면(1200px 미만)·모바일의 하단 배너 자리 — 소재 확정 전까지 더미 표시",
+      "_자리": "좁은 화면(1200px 미만)·모바일의 하단 배너 자리",
       "enabled": true,
-      "type": "placeholder",
+      "type": "image_banner",
+      "variant": "stabar",
+      "ad": "아트라스트레이딩 (ATC)",
       "label": "광고",
-      "title": "광고 지면",
-      "sub": "이 자리에 광고가 들어갑니다"
+      "url": "/ad/stabar.html",
+      "image": "/assets/ad/stabar/01_stabar_wide_1200x300.png",
+      "alt": "아트라스트레이딩 ATC — 강화 스테빌라이져바·헬퍼스프링 와이드 광고 배너",
+      "cta": "직영 상담",
+      "phone": "032-811-0253",
+      "tel": "tel:+82328110253",
+      "note": "아트라스트레이딩(ATC) 광고 · 인천 남동구 · www.stabar.co.kr"
     }
   },
   "_링크": "url 은 배너를 눌렀을 때 열린 상담 안내 페이지 주소입니다(사이트 루트 기준). 비우면 배너 제목에 링크가 걸리지 않습니다."
