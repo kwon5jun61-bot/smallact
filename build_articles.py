@@ -355,8 +355,8 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
         if yama_txt or hook_part:
             yama_body = f'<div>{html.escape(yama_txt)}</div>' if yama_txt else ""
             yama_html = (
-                f'<section class="yama-box" aria-label="야마">'
-                f'<div class="struct-label yama-lbl">② 야마 · 핵심 주제</div>'
+                f'<section class="yama-box" aria-label="핵심 주제">'
+                f'<div class="struct-label yama-lbl">② 핵심 주제</div>'
                 f'{yama_body}{hook_part}</section>'
             )
         else:

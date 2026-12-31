@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://smallact.kr/article/kicn-20261231-013.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T11:55:00+09:00</news:publication_date>
+      <news:title>이화학당 문을 연 건 건물이 아니라, ‘단 10리도 안 데려가겠다’는 서약서 한 장이었다</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://smallact.kr/article/kicn-20261231-012.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>경인기독교신문 smallact</news:name>
+        <news:language>ko</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T11:50:00+09:00</news:publication_date>
+      <news:title>[주필 칼럼] 사제복의 무게와 정치적 발언의 경계… 신자들이 황창연 신부의 행보에 묻는 것</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://smallact.kr/article/kicn-20261231-011.html</loc>
     <news:news>
       <news:publication>

@@ -75,5 +75,17 @@
     "artist": "Methodist Episcopal Church",
     "bytes": 374220,
     "source_url": "https://commons.wikimedia.org/wiki/File%3AEwa_Haktang_recitation_hall%2C_%28s.d.%29_%28Taylor_nobookA%29.jpg"
+  },
+  "photo_20261231_012_chief_column.jpg": {
+    "type": "주필 캐리커처 기반 1면 톱 편집 배너",
+    "source": "권오준 바오로 주필실 제공 (원본: 권오준_주필_캐리커처.png)",
+    "article": "kicn-20261231-012",
+    "date": "2026-12-31"
+  },
+  "photo_20261231_013_haenggan_scranton.jpg": {
+    "type": "AI 재현 이미지 (공식 쇼츠 키프레임 편집카드)",
+    "source": "경인기독교신문 × 헬레나 (2026-12-31-메리-스크랜턴-쇼츠.mp4)",
+    "article": "kicn-20261231-013",
+    "date": "2026-12-31"
   }
 }
