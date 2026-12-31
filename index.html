@@ -2173,6 +2173,7 @@
       <a href="#top" class="sticky-brand" onclick="filterSection('전체'); window.scrollTo({top:0,behavior:'smooth'}); return false;"><img src="assets/ci/kicn_ci_symbol.png?v=3" alt="경인기독교신문" /><span>경인기독교신문</span><em>smallact</em></a>
       <div class="nav-tabs-wrap" id="nav-tabs"></div>
       <a href="#bottom-toc-section" class="nav-btn nav-toc-jump" style="text-decoration:none;">📑 목차</a>
+      <button type="button" class="nav-btn yearend-reopen-btn" onclick="openYearendCard(true)">🎊 송년 연하장</button>
     </div>
   </nav>
 
@@ -3626,6 +3627,366 @@
         var dEl = document.getElementById('desk-side-desc');
         if (tEl) tEl.textContent = '📅 금일 발행 기사';
         if (dEl) dEl.textContent = '오늘 발행된 최신 기사를 한눈에 모아 보실 수 있습니다. (주필 보안 결재함은 사무실 PC 주소 http://127.0.0.1:8765/desk 에서 열립니다.)';
+      }
+    })();
+  </script>
+  <style id="yearend-card-style">
+    .yearend-reopen-btn {
+      background: linear-gradient(135deg, #10203F, #1F3B6D);
+      color: #FDE68A !important;
+      border: 1.5px solid #D4AF37 !important;
+      font-weight: 800 !important;
+    }
+    .yearend-reopen-btn:hover { background: #1B3360; color: #FFFFFF !important; }
+    .yc-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(7, 13, 28, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .yc-backdrop.is-open { display: flex; }
+    .yc-snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .yc-flake {
+      position: absolute;
+      top: -12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 248, 224, 0.72);
+      box-shadow: 0 0 8px rgba(252, 226, 150, 0.65);
+      animation: yc-fall linear infinite;
+    }
+    @keyframes yc-fall {
+      to { transform: translateY(105vh) translateX(28px); opacity: 0.15; }
+    }
+    .yc-dialog {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #FFFDF8;
+      border: 2px solid #D4AF37;
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      color: #1A2436;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+    .yc-close-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: rgba(10, 18, 36, 0.72);
+      color: #FFFFFF;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .yc-close-x:hover { background: #B91C1C; border-color: #FFFFFF; }
+    .yc-hero-wrap {
+      position: relative;
+      background: #0A1429;
+      cursor: pointer;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      overflow: hidden;
+    }
+    .yc-hero-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .yc-body {
+      padding: 18px 22px 20px;
+    }
+    .yc-bgm-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, #0E1F3F, #1A335F);
+      border: 1px solid #C5A037;
+      border-radius: 12px;
+      color: #FFF8E6;
+      margin-bottom: 16px;
+    }
+    .yc-bgm-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .yc-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 16px;
+    }
+    .yc-eq span {
+      display: block;
+      width: 3px;
+      height: 5px;
+      background: #FDE68A;
+      border-radius: 2px;
+    }
+    .yc-eq.playing span { animation: yc-bounce 0.85s ease-in-out infinite alternate; }
+    .yc-eq.playing span:nth-child(2) { animation-delay: 0.2s; }
+    .yc-eq.playing span:nth-child(3) { animation-delay: 0.42s; }
+    @keyframes yc-bounce { from { height: 4px; } to { height: 16px; } }
+    .yc-bgm-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .yc-play-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 7px 14px;
+      background: #F2C94C;
+      color: #162238;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .yc-play-btn:hover { background: #FFE082; }
+    .yc-vol {
+      width: 72px;
+      accent-color: #F2C94C;
+      cursor: pointer;
+    }
+    .yc-letter {
+      font-size: 0.96rem;
+      line-height: 1.78;
+      color: #243044;
+      word-break: keep-all;
+      margin: 0 0 14px;
+    }
+    .yc-letter p { margin: 0 0 10px; }
+    .yc-sign {
+      text-align: right;
+      font-weight: 700;
+      color: #122D6E;
+      font-size: 0.94rem;
+      margin-top: 8px;
+    }
+    .yc-hint {
+      font-size: 0.78rem;
+      color: #6B7280;
+      text-align: center;
+      margin: 0 0 10px;
+    }
+    .yc-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed #DDD3BA;
+    }
+    .yc-hide-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: #4A5568;
+      cursor: pointer;
+      user-select: none;
+    }
+    .yc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .yc-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      border: 1px solid #C9D8EE;
+      background: #EEF4FA;
+      color: #122D6E;
+    }
+    .yc-btn:hover { background: #DCE7F7; }
+    .yc-btn-close {
+      background: #122D6E;
+      color: #FFFFFF;
+      border-color: #122D6E;
+    }
+    .yc-btn-close:hover { background: #1D418F; }
+    @media (prefers-reduced-motion: reduce) {
+      .yc-flake, .yc-eq.playing span { animation: none !important; }
+    }
+    @media (max-width: 560px) {
+      .yc-body { padding: 14px 14px 16px; }
+      .yc-bgm-info { font-size: 0.82rem; }
+      .yc-vol { width: 58px; }
+    }
+  </style>
+
+  <div class="yc-backdrop" id="yearend-card-modal" role="dialog" aria-modal="true" aria-labelledby="yc-dialog-title" onclick="if(event.target===this) closeYearendCard();">
+    <div class="yc-snow" id="yc-snow" aria-hidden="true"></div>
+    <div class="yc-dialog">
+      <button type="button" class="yc-close-x" onclick="closeYearendCard()" aria-label="송년 연하장 닫기">×</button>
+      <div class="yc-hero-wrap" onclick="toggleYearendBgm(true)" title="누르시면 올드 랭 사인 배경음악이 재생됩니다">
+        <img id="yc-dialog-title" src="assets/visual_20261231/yearend_card_2026.jpg" alt="2026 송구영신 경인기독교신문 송년 연하장 — 한 해의 은혜에 감사드리며 평안과 소망의 2027 새해를 엽니다" />
+      </div>
+      <div class="yc-body">
+        <div class="yc-bgm-bar">
+          <div class="yc-bgm-info">
+            <span class="yc-eq" id="yc-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>♪ 배경음악: 올드 랭 사인 (Auld Lang Syne · 송년 작별곡)</span>
+          </div>
+          <div class="yc-bgm-controls">
+            <button type="button" class="yc-play-btn" id="yc-play-btn" onclick="toggleYearendBgm()">🎵 배경음악 켜기</button>
+            <input type="range" class="yc-vol" id="yc-vol" min="0" max="1" step="0.05" value="0.6" aria-label="배경음악 음량" oninput="setYearendVol(this.value)" />
+          </div>
+        </div>
+        <audio id="yearend-bgm" src="assets/audio/auld_lang_syne_2026.mp3" loop preload="auto"></audio>
+
+        <div class="yc-letter">
+          <p><strong>존경하는 독자 여러분, 성도님, 그리고 지역사회 이웃 여러분께</strong></p>
+          <p>다사다난했던 2026년 한 해 동안 경인기독교신문(smallact.kr)을 아끼고 사랑해 주신 모든 분들께 깊은 감사의 인사를 올립니다.</p>
+          <p>올 한 해의 기쁨과 수고, 그리고 눈물의 시간까지 주님의 평안 속에 내려놓으시고, 다가오는 2027년 새해에는 가정과 교회, 일터마다 진실한 소망과 따뜻한 은혜가 가득하시기를 두 손 모아 기도드립니다.</p>
+          <div class="yc-sign">경인기독교신문 발행인 유경자 · 편집인·주필 권오준 바오로 · 임직원 일동</div>
+        </div>
+        <p class="yc-hint" id="yc-hint">※ 브라우저 자동재생 제한 시 연하장 사진이나 위 [배경음악 켜기] 버튼을 누르시면 은은한 피아노·현악 선율이 흘러나옵니다.</p>
+
+        <div class="yc-footer">
+          <label class="yc-hide-label"><input type="checkbox" id="yc-hide-today" /> 오늘 하루 보지 않기</label>
+          <div class="yc-actions">
+            <button type="button" class="yc-btn" id="yc-copy-btn" onclick="copyYearendLink()">🔗 연하장 링크 복사</button>
+            <button type="button" class="yc-btn yc-btn-close" onclick="closeYearendCard()">닫기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var HIDE_KEY = 'kicn_yearend_2026_hide_until';
+      var modal = document.getElementById('yearend-card-modal');
+      var bgm = document.getElementById('yearend-bgm');
+      var playBtn = document.getElementById('yc-play-btn');
+      var eq = document.getElementById('yc-eq');
+      var hint = document.getElementById('yc-hint');
+      var hideChk = document.getElementById('yc-hide-today');
+      var snow = document.getElementById('yc-snow');
+      if (!modal || !bgm) return;
+      bgm.volume = 0.6;
+
+      // Build delicate falling winter snow/star particles once
+      for (var i = 0; i < 24; i++) {
+        var f = document.createElement('span');
+        f.className = 'yc-flake';
+        f.style.left = (Math.random() * 100) + '%';
+        var sz = (3 + Math.random() * 4.5).toFixed(1) + 'px';
+        f.style.width = sz;
+        f.style.height = sz;
+        f.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
+        f.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
+        snow.appendChild(f);
+      }
+
+      function syncPlayUi() {
+        var playing = !bgm.paused;
+        if (eq) eq.classList.toggle('playing', playing);
+        if (playBtn) playBtn.textContent = playing ? '⏸ 배경음악 끄기' : '🎵 올드 랭 사인 켜기';
+        if (hint && playing) hint.textContent = '♪ 은은한 피아노·현악 편곡 ‘올드 랭 사인(Auld Lang Syne)’이 재생 중입니다.';
+      }
+      bgm.addEventListener('play', syncPlayUi);
+      bgm.addEventListener('pause', syncPlayUi);
+
+      window.setYearendVol = function(v) { bgm.volume = Number(v); };
+
+      window.toggleYearendBgm = function(forcePlay) {
+        if (forcePlay && !bgm.paused) return;
+        if (bgm.paused) {
+          bgm.play().then(syncPlayUi).catch(function() { syncPlayUi(); });
+        } else {
+          bgm.pause();
+          syncPlayUi();
+        }
+      };
+
+      window.openYearendCard = function(manual) {
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        if (manual || bgm.paused) {
+          bgm.play().then(syncPlayUi).catch(function() { syncPlayUi(); });
+        }
+      };
+
+      window.closeYearendCard = function() {
+        if (hideChk && hideChk.checked) {
+          try {
+            var end = new Date();
+            end.setHours(23, 59, 59, 999);
+            localStorage.setItem(HIDE_KEY, String(end.getTime()));
+          } catch (e) {}
+        }
+        bgm.pause();
+        syncPlayUi();
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      };
+
+      window.copyYearendLink = function() {
+        var url = 'https://smallact.kr/?card=2026';
+        var btn = document.getElementById('yc-copy-btn');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function() {
+            if (btn) { btn.textContent = '✅ 링크 복사 완료!'; setTimeout(function(){ btn.textContent = '🔗 연하장 링크 복사'; }, 2200); }
+          }).catch(function() { prompt('아래 연하장 주소를 복사해 주세요:', url); });
+        } else {
+          prompt('아래 연하장 주소를 복사해 주세요:', url);
+        }
+      };
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) window.closeYearendCard();
+      });
+
+      // Pause BGM if user clicks any article TTS or YouTube video play button
+      document.addEventListener('click', function(e) {
+        if (e.target && (e.target.closest('.card-tts-btn') || e.target.closest('.pv-lite') || e.target.closest('.pv-row-play'))) {
+          bgm.pause();
+        }
+      });
+
+      // Auto-open on page load unless hidden for today (always open with ?card=2026)
+      var params = new URLSearchParams(location.search);
+      var forceOpen = params.get('card') === '2026';
+      var hidden = false;
+      try {
+        var until = Number(localStorage.getItem(HIDE_KEY) || 0);
+        if (until > Date.now()) hidden = true;
+      } catch (e) {}
+      if (forceOpen || !hidden) {
+        setTimeout(function() { window.openYearendCard(false); }, 350);
       }
     })();
   </script>
