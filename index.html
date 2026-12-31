@@ -3872,8 +3872,39 @@
       border-color: #122D6E;
     }
     .yc-btn-close:hover { background: #1D418F; }
+    .yc-audio-overlay {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.5px solid #F7DA7E;
+      background: rgba(11, 22, 44, 0.88);
+      color: #FFF4CC;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(242, 201, 76, 0.6);
+      animation: yc-pulse-gold 1.8s ease-in-out infinite;
+    }
+    .yc-audio-overlay.is-visible { display: inline-flex; }
+    .yc-play-btn.is-pulse {
+      animation: yc-pulse-gold 1.8s ease-in-out infinite;
+    }
+    @keyframes yc-pulse-gold {
+      0% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(242, 201, 76, 0.65); }
+      70% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 0 11px rgba(242, 201, 76, 0); }
+      100% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(242, 201, 76, 0); }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .yc-flake, .yc-eq.playing span { animation: none !important; }
+      .yc-flake, .yc-eq.playing span, .yc-audio-overlay, .yc-play-btn.is-pulse { animation: none !important; }
     }
     @media (max-width: 560px) {
       .yc-body { padding: 14px 14px 16px; }
@@ -3888,6 +3919,7 @@
       <button type="button" class="yc-close-x" onclick="closeYearendCard()" aria-label="송년 연하장 닫기">×</button>
       <div class="yc-hero-wrap" onclick="toggleYearendBgm(true)" title="누르시면 올드 랭 사인 배경음악이 재생됩니다">
         <img id="yc-dialog-title" src="assets/visual_20261231/yearend_card_2026.jpg?v=2" alt="2026 송구영신 경인기독교신문 송년 연하장 — 한 해의 은혜에 감사드리며 평안과 소망의 2027 새해를 엽니다" />
+        <button type="button" class="yc-audio-overlay" id="yc-audio-overlay" onclick="event.stopPropagation(); toggleYearendBgm(true);">🎵 화면을 눌러 ‘올드 랭 사인’ 배경음악 듣기 ▶</button>
       </div>
       <div class="yc-body">
         <div class="yc-bgm-bar">
@@ -3930,12 +3962,15 @@
       var modal = document.getElementById('yearend-card-modal');
       var bgm = document.getElementById('yearend-bgm');
       var playBtn = document.getElementById('yc-play-btn');
+      var overlayBtn = document.getElementById('yc-audio-overlay');
       var eq = document.getElementById('yc-eq');
       var hint = document.getElementById('yc-hint');
       var hideChk = document.getElementById('yc-hide-today');
       var snow = document.getElementById('yc-snow');
       if (!modal || !bgm) return;
-      bgm.volume = 0.6;
+      var autoplayBlocked = false;
+      bgm.muted = false;
+      bgm.volume = 0.65;
 
       // Build delicate falling winter snow/star particles once
       for (var i = 0; i < 24; i++) {
@@ -3952,9 +3987,53 @@
 
       function syncPlayUi() {
         var playing = !bgm.paused;
+        if (playing) autoplayBlocked = false;
         if (eq) eq.classList.toggle('playing', playing);
-        if (playBtn) playBtn.textContent = playing ? '⏸ 배경음악 끄기' : '🎵 올드 랭 사인 켜기';
-        if (hint && playing) hint.textContent = '♪ 은은한 피아노·현악 편곡 ‘올드 랭 사인(Auld Lang Syne)’이 재생 중입니다.';
+        if (playBtn) {
+          playBtn.textContent = playing ? '⏸ 배경음악 끄기' : '🎵 올드 랭 사인 켜기';
+          playBtn.classList.toggle('is-pulse', !playing && autoplayBlocked);
+        }
+        if (overlayBtn) {
+          overlayBtn.classList.toggle('is-visible', !playing && autoplayBlocked);
+        }
+        if (hint) {
+          hint.textContent = playing
+            ? '♪ 은은한 피아노·현악 편곡 ‘올드 랭 사인(Auld Lang Syne)’이 재생 중입니다.'
+            : (autoplayBlocked
+                ? '※ 브라우저 정책으로 첫 소리가 대기 중입니다. 연하장 사진이나 금빛 버튼을 한 번만 누르시면 바로 재생됩니다.'
+                : '※ 브라우저 자동재생 제한 시 연하장 사진이나 위 [배경음악 켜기] 버튼을 누르시면 은은한 피아노·현악 선율이 흘러나옵니다.');
+        }
+      }
+      function detachUnlock() {
+        modal.removeEventListener('pointerdown', unlockOnFirstGesture, true);
+        document.removeEventListener('keydown', unlockOnFirstGesture, true);
+      }
+      function unlockOnFirstGesture(e) {
+        if (!modal.classList.contains('is-open') || !bgm.paused) { detachUnlock(); return; }
+        if (e.type === 'keydown' && e.key === 'Escape') return;
+        if (e.target && e.target.closest && e.target.closest('.yc-close-x, .yc-btn-close, .yc-hide-label, #yc-copy-btn, #yc-vol, #yc-play-btn, #yc-audio-overlay')) return;
+        bgm.muted = false;
+        bgm.volume = Number(document.getElementById('yc-vol').value || 0.65);
+        bgm.play().then(function() { detachUnlock(); syncPlayUi(); }).catch(function() { syncPlayUi(); });
+      }
+      function tryStartBgm() {
+        bgm.muted = false;
+        var p = bgm.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function() {
+            autoplayBlocked = false;
+            detachUnlock();
+            syncPlayUi();
+          }).catch(function() {
+            autoplayBlocked = true;
+            syncPlayUi();
+            detachUnlock();
+            modal.addEventListener('pointerdown', unlockOnFirstGesture, true);
+            document.addEventListener('keydown', unlockOnFirstGesture, true);
+          });
+        } else {
+          syncPlayUi();
+        }
       }
       bgm.addEventListener('play', syncPlayUi);
       bgm.addEventListener('pause', syncPlayUi);
@@ -3964,8 +4043,10 @@
       window.toggleYearendBgm = function(forcePlay) {
         if (forcePlay && !bgm.paused) return;
         if (bgm.paused) {
-          bgm.play().then(syncPlayUi).catch(function() { syncPlayUi(); });
+          tryStartBgm();
         } else {
+          autoplayBlocked = false;
+          detachUnlock();
           bgm.pause();
           syncPlayUi();
         }
@@ -3975,7 +4056,7 @@
         modal.classList.add('is-open');
         document.body.style.overflow = 'hidden';
         if (manual || bgm.paused) {
-          bgm.play().then(syncPlayUi).catch(function() { syncPlayUi(); });
+          tryStartBgm();
         }
       };
 
@@ -3987,7 +4068,10 @@
             localStorage.setItem(HIDE_KEY, String(end.getTime()));
           } catch (e) {}
         }
+        autoplayBlocked = false;
+        detachUnlock();
         bgm.pause();
+        bgm.currentTime = 0;
         syncPlayUi();
         modal.classList.remove('is-open');
         document.body.style.overflow = '';
