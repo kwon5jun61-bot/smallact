@@ -3675,13 +3675,15 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       max-height: 92vh;
       overflow-y: auto;
-      background: #FFFDF8;
-      border: 2px solid #D4AF37;
-      border-radius: 18px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(180deg, #FFFDF7 0%, #FAF3E3 100%);
+      border: 2.5px solid #C9A23A;
+      border-radius: 20px;
+      box-shadow:
+        0 0 0 5px rgba(201, 162, 58, 0.16),
+        0 26px 80px rgba(0, 0, 0, 0.62);
       color: #1A2436;
       font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     }
@@ -3779,19 +3781,53 @@
       cursor: pointer;
     }
     .yc-letter {
-      font-size: 0.96rem;
-      line-height: 1.78;
-      color: #243044;
+      font-family: "Batang", "KoPubBatang", "Nanum Myeongjo", Georgia, serif;
+      font-size: 0.99rem;
+      line-height: 1.88;
+      color: #262C38;
       word-break: keep-all;
       margin: 0 0 14px;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #E4D5B0;
+      border-left: 4px solid #C9A23A;
+      border-radius: 12px;
     }
     .yc-letter p { margin: 0 0 10px; }
+    .yc-sign-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #DFCFA8;
+    }
     .yc-sign {
       text-align: right;
       font-weight: 700;
-      color: #122D6E;
+      color: #10254D;
       font-size: 0.94rem;
-      margin-top: 8px;
+      margin: 0;
+    }
+    .yc-seal {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 32%, #D4473A, #991E1E);
+      border: 2px solid #E8C76A;
+      box-shadow: 0 3px 10px rgba(153, 30, 30, 0.35), inset 0 1px 4px rgba(255, 224, 160, 0.45);
+      color: #FFF4D2;
+      font-family: "Batang", Georgia, serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.08;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      letter-spacing: -0.02em;
     }
     .yc-hint {
       font-size: 0.78rem;
@@ -3851,7 +3887,7 @@
     <div class="yc-dialog">
       <button type="button" class="yc-close-x" onclick="closeYearendCard()" aria-label="송년 연하장 닫기">×</button>
       <div class="yc-hero-wrap" onclick="toggleYearendBgm(true)" title="누르시면 올드 랭 사인 배경음악이 재생됩니다">
-        <img id="yc-dialog-title" src="assets/visual_20261231/yearend_card_2026.jpg" alt="2026 송구영신 경인기독교신문 송년 연하장 — 한 해의 은혜에 감사드리며 평안과 소망의 2027 새해를 엽니다" />
+        <img id="yc-dialog-title" src="assets/visual_20261231/yearend_card_2026.jpg?v=2" alt="2026 송구영신 경인기독교신문 송년 연하장 — 한 해의 은혜에 감사드리며 평안과 소망의 2027 새해를 엽니다" />
       </div>
       <div class="yc-body">
         <div class="yc-bgm-bar">
@@ -3870,7 +3906,10 @@
           <p><strong>존경하는 독자 여러분, 성도님, 그리고 지역사회 이웃 여러분께</strong></p>
           <p>다사다난했던 2026년 한 해 동안 경인기독교신문(smallact.kr)을 아끼고 사랑해 주신 모든 분들께 깊은 감사의 인사를 올립니다.</p>
           <p>올 한 해의 기쁨과 수고, 그리고 눈물의 시간까지 주님의 평안 속에 내려놓으시고, 다가오는 2027년 새해에는 가정과 교회, 일터마다 진실한 소망과 따뜻한 은혜가 가득하시기를 두 손 모아 기도드립니다.</p>
-          <div class="yc-sign">경인기독교신문 발행인 유경자 · 편집인·주필 권오준 바오로 · 임직원 일동</div>
+          <div class="yc-sign-row">
+            <div class="yc-sign">경인기독교신문 발행인 유경자 · 편집인·주필 권오준 바오로 · 임직원 일동</div>
+            <span class="yc-seal" aria-hidden="true">謹賀<br/>新年</span>
+          </div>
         </div>
         <p class="yc-hint" id="yc-hint">※ 브라우저 자동재생 제한 시 연하장 사진이나 위 [배경음악 켜기] 버튼을 누르시면 은은한 피아노·현악 선율이 흘러나옵니다.</p>
 
