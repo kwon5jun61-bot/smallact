@@ -2932,7 +2932,7 @@
       const rate = rateEl ? parseFloat(rateEl.value || "1.0") : 1.0;
       player.style.display = "block";
       if (player.getAttribute("data-src") !== a.audio) {
-        player.src = a.audio;
+        player.src = a.audio + (a.audio.indexOf("?") >= 0 ? "&" : "?") + "v=2";
         player.setAttribute("data-src", a.audio);
       }
       player.currentTime = 0;
@@ -2946,7 +2946,8 @@
           startBrowserSpeechTTS(a);
         }
       };
-      updateTTSUI("🔊 AI 아나운서 음성 재생 중 (카카오톡·모바일·PC 전 환경 지원)");
+      const voiceBadge = a.audioVoice ? " · " + a.audioVoice.split(" (")[0] : "";
+      updateTTSUI("🎙️ 스튜디오 아나운서 음성 재생 중" + voiceBadge + " (카카오톡·모바일·PC 전 환경 지원)");
       const playPromise = player.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {

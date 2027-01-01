@@ -347,8 +347,8 @@ def build_articles(limit: int | None = None, exclude: set[str] | None = None) ->
         if audio_rel and (WEB_DIR / audio_rel.lstrip("/")).exists():
             audio_html = (
                 f'<div class="audio-box">'
-                f'<div class="audio-label">🔊 AI 아나운서 기사 음성 듣기</div>'
-                f'<audio controls playsinline preload="none" src="../{html.escape(audio_rel.lstrip("/"))}"></audio>'
+                f'<div class="audio-label">🎙️ 스튜디오 아나운서 기사 음성 듣기</div>'
+                f'<audio controls playsinline preload="none" src="../{html.escape(audio_rel.lstrip("/"))}?v=2"></audio>'
                 f"</div>"
             )
         else:
