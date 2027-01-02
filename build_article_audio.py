@@ -33,7 +33,11 @@ import numpy as np
 WEB_DIR = pathlib.Path(__file__).resolve().parent
 ARTICLES_FILE = WEB_DIR / "data" / "articles.json"
 AUDIO_DIR = WEB_DIR / "assets" / "audio"
-ENV_FILE = pathlib.Path(r"C:\kicn_ai_newsroom\.env")
+ENV_FILES = [
+    pathlib.Path(r"D:\kicn_ai_newsroom\.env"),
+    pathlib.Path(r"C:\kicn_ai_newsroom\.env"),
+    WEB_DIR.parent / ".env",
+]
 
 TTS_MODEL = "gemini-3.8-flash-tts"
 TTS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
@@ -83,14 +87,16 @@ VOICE_PROFILES = {
 def load_api_key() -> str:
     if os.environ.get("GEMINI_API_KEY"):
         return os.environ["GEMINI_API_KEY"].strip()
-    if ENV_FILE.exists():
-        for line in ENV_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
-            if "=" in line and not line.strip().startswith("#"):
-                k, v = line.split("=", 1)
-                if k.strip() == "GEMINI_API_KEY":
-                    key = v.strip().strip('"').strip("'")
-                    os.environ["GEMINI_API_KEY"] = key
-                    return key
+    for env_file in ENV_FILES:
+        if env_file.exists():
+            for line in env_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if "=" in line and not line.strip().startswith("#"):
+                    k, v = line.split("=", 1)
+                    if k.strip() == "GEMINI_API_KEY":
+                        key = v.strip().strip('"').strip("'")
+                        if key:
+                            os.environ["GEMINI_API_KEY"] = key
+                            return key
     raise RuntimeError("GEMINI_API_KEY를 찾을 수 없습니다.")
 
 
