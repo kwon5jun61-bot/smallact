@@ -46,8 +46,32 @@ def update_masthead_date(html: str) -> str:
     )
 
 
+def ensure_recent_audio(max_recent: int = 10):
+    """최근 기사(상위 max_recent건)에 자연스러운 Neural AI 아나운서 MP3가 누락되지 않도록 자동 생성합니다."""
+    articles = load_json(DATA_FILE)
+    missing_dates = []
+    for a in articles[:max_recent]:
+        if a.get("status", "approved") != "approved":
+            continue
+        aud = a.get("audio") or ""
+        if not aud or not (WEB_DIR / aud.lstrip("/")).exists():
+            d = str(a.get("date") or "")
+            if d and d not in missing_dates:
+                missing_dates.append(d)
+    if not missing_dates:
+        return
+    import subprocess
+    for d in missing_dates:
+        print(f"🎙️ 자연스러운 AI 아나운서 음성(MP3) 자동 보완 생성 중 ({d})...")
+        subprocess.run([sys.executable, str(WEB_DIR / "build_article_audio.py"), d], cwd=str(WEB_DIR), check=False)
+
+
 def sync_index(auto_push: bool = True):
     """승인 완료된 articles.json 만 index.html에 반영합니다."""
+    try:
+        ensure_recent_audio(max_recent=10)
+    except Exception as exc:
+        print(f"⚠️ AI 음성 자동 보완 중 경고: {exc}")
     articles = load_json(DATA_FILE)
     approved = [a for a in articles if a.get("status", "approved") == "approved"]
     html = INDEX_FILE.read_text(encoding="utf-8")
